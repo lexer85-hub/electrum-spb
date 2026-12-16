@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://electrum-spb.ru/sitemap.xml
