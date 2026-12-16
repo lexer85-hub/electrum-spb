@@ -11,4 +11,4 @@ dialog.write-mail{box-sizing:border-box;width:min(94vw,540px);max-height:92dvh;b
 .write-mail .providers{display:grid;gap:8px}
 .write-mail .providers a:first-child,.write-mail .providers a:hover{background:#004d81;color:white}
 .write-mail [role=status]{color:#145c42;font-size:14px}
-.write-mail p a{white-space:nowrap;color:#004d81;text-decoration:underline}
+.write-mail p a{white-space:nowrap;color:#004d81}

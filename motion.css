@@ -41,7 +41,7 @@ header .reading{position:absolute;inset:auto 0 -2px;height:3px;transform-origin:
 .project-view .row{justify-content:space-between}
 .project-view img{touch-action:pan-y pinch-zoom}
 .project-view h3{margin:4px 0 0;font-size:clamp(18px,2vw,25px)}
-.project-view a{display:inline-block;color:white;font-size:15px;text-decoration:underline}
+.project-view a{display:inline-block;color:white;font-size:15px}
 .project-view::backdrop{background:#031728dc}
 .project-view .caption{text-align:center}
 .project-view .caption small{color:#abd7f2}
@@ -105,16 +105,11 @@ img:is([src*="/6.27_"],[src*="/marin-"],[src*="/elektr"],[src*="/specialnye-"],[
 .gallery img[src*="/6.43_1."]{rotate:-1.4deg;scale:1.06}
 .cases img[src$="/9.2.6.webp"]{object-position:50% 58%}
 
-/* Text links share the accent of the industry panel. */
-.more,.case a,.catalog b,.inside main a:not(.btn,.tabs a,.years a,.grid>a,:has(img)),footer a:not(:has(img)),header :is(nav,.contact) a,.warehouse p a,.project-view a,.write-mail p a,.result a{
- text-decoration-line:underline;
- text-decoration-color:var(--sky);
- text-decoration-thickness:2px;
- text-underline-offset:.32em;
- text-decoration-skip-ink:auto;
-}
 .more,.catalog b,.case a{align-self:flex-start;border:0;color:var(--nav);font:650 17px/1.45 Exo,Arial,sans-serif}
-.case a:hover,.more:hover,.cases .project a:hover b,body a:hover:not(.btn):not(:has(img)){text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:.32em}
+body a:is(:hover,:focus-visible):not(.btn,.tabs a,.years a,:has(img)),.catalog a:is(:hover,:focus-visible) b,.cases a:is(:hover,:focus-visible) b{
+ text-decoration:underline 2px var(--sky);
+ text-underline-offset:.32em;
+}
 body .to-top{width:auto;height:40px;padding:0 15px;border-radius:20px;font:650 15px Exo,Arial,sans-serif}
 dialog.viewer .row button{width:auto;height:42px;border-radius:6px;padding:0 12px;font:600 16px Exo,Arial,sans-serif}
 @media(max-width:560px){
@@ -125,3 +120,11 @@ dialog.viewer .row button{width:auto;height:42px;border-radius:6px;padding:0 12p
 }
 
 .native-grades{--steel-tone:contrast(1.09) saturate(.94);--workshop-tone:brightness(1.09) contrast(1.04);--equipment-tone:contrast(1.05);--daylight-tone:contrast(1.04);--fluorescent-tone:sepia(.26) saturate(.88) contrast(1.09)}
+
+/* Match the stage, thumbnails and full-size views without changing the product details. */
+:is(.gallery,dialog.viewer) img[src$="/about-2.webp"]{--grade:var(--workshop-tone,url("#photo-workshop")) brightness(1.09) contrast(1.06) saturate(.88)}
+:is(.gallery,dialog.viewer) img[src$="/about-3.webp"]{--grade:var(--workshop-tone,url("#photo-workshop")) brightness(1.04) contrast(1.04) saturate(.84)}
+:is(.gallery,dialog.viewer) img[src$="/6.43_1.webp"]{--grade:var(--steel-tone,url("#photo-steel")) contrast(1.07) saturate(.88)}
+:is(.gallery,dialog.viewer) img[src$="/1280.webp"]{--grade:contrast(1.13) brightness(1.025) saturate(.78)}
+.gallery img[src$="/1280.webp"]{object-position:center 25%}
+.gallery img[src$="/6.43_1.webp"]{object-position:center 58%}

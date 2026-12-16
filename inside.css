@@ -8,7 +8,7 @@
 .inside main h3{line-height:1.2}
 .inside main :is(p,ul,ol){margin-bottom:1.1em}
 .inside main a:not(.btn){color:var(--nav);font-weight:600}
-.inside main p a:not(.btn){text-decoration:underline;text-underline-offset:4px}
+
 .inside main>section:not(.bottom){padding:64px 0 84px}
 .inside main>section+section:not(.bottom),.others{background:var(--wash)}
 .banner{min-height:clamp(245px,23vw,370px);position:relative;isolation:isolate;display:flex;align-items:end;background:#004d81 center/cover;padding:52px 0;color:#fff}
