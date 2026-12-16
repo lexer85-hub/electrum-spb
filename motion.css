@@ -88,3 +88,19 @@ header .reading{position:absolute;inset:auto 0 -2px;height:3px;transform-origin:
 .project .project-photo img{width:100%}
 .case img.previous{transition:opacity .5s ease}
 @media(prefers-reduced-motion:reduce){.case img.previous{display:none}}
+
+/* Apply the same grade to thumbnails, galleries and their enlarged views. */
+.photo-ready img[src*="assets/"][src$=".webp"]:not([src*="/clients/"],[src*="sertifikat"],[src$="/evv1.webp"],[src$="/evv2.webp"],[src$="/oil-1.webp"],[src$="/niti.webp"],[src$="/afrikantov-1.webp"],[src$="/plant-daylight.webp"]){
+ filter:var(--grade,url("#photo-steel"))
+}
+img:is([src*="/6.33_"],[src*="/9.3.4_"],[src*="/blochno-modulnoe2"],[src*="/blochno-modulnoe3"]){--grade:url("#photo-fluorescent")}
+img:is([src*="/about-"],[src*="/laboratory."],[src*="/articles."],[src*="/small-header"],[src*="/na-"],[src*="/otgruzka"],[src*="/cover-news-2022"],[src*="/tral-"],[src*="/whatsapp-"],[src*="/750-"]){--grade:url("#photo-workshop")}
+img:is([src*="-main."],[src*="-header"],[src*="/med-"],[src*="/production."],[src*="/xxl_"],[src*="/cover-news-2021"],[src*="/panel-"],[src*="/6.35_4"],[src*="/6.35_5"],[src*="/vid-na-modul"],[src*="/blochno-modulnye-zdaniya"]){--grade:url("#photo-daylight")}
+img:is([src*="/6.27_"],[src*="/marin-"],[src*="/elektr"],[src*="/specialnye-"],[src*="/tenovye-"],[src*="/ustanovki-"],[src*="/separatory_"]){--grade:url("#photo-equipment")}
+.cases .marine img{--grade:url("#photo-equipment") brightness(1.05) saturate(.84)}
+.gallery img[src$="/about-4.webp"]{object-position:18% center}
+.gallery img[src$="/about-2.webp"]{object-position:66% center}
+.gallery img[src$="/about-3.webp"]{object-position:65% center}
+.gallery img[src*="/panel-"]{rotate:-1.6deg;scale:1.09;object-position:50% 56%}
+.gallery img[src*="/6.43_1."]{rotate:-1.4deg;scale:1.06}
+.cases img[src$="/9.2.6.webp"]{object-position:50% 58%}

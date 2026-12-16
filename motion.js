@@ -151,3 +151,25 @@
    touch=null
  }
 })()
+
+// Photo rendering presets. Keep the original documentation and zoom sources intact.
+;(() => {
+ const presets = {
+   steel: [.085, '0 .195 .483 .786 .985', '.009 .211 .503 .805 1', '.023 .228 .527 .827 1'],
+   daylight: [.12, '0 .218 .502 .794 1', '.006 .224 .51 .797 1', '.014 .232 .525 .81 1'],
+   fluorescent: [.13, '0 .265 .593 .867 1', '0 .269 .594 .864 1', '.01 .201 .455 .701 .947'],
+   workshop: [.075, '.01 .273 .553 .794 .995', '.015 .28 .555 .798 1', '.03 .296 .566 .812 1'],
+   equipment: [.09, '0 .212 .477 .76 1', '0 .217 .482 .764 1', '.005 .223 .491 .774 1']
+ }
+ const filters = Object.entries(presets).map(([name,[k,r,g,b]]) => `
+   <filter id="photo-${name}" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+     <feComponentTransfer>
+       <feFuncR type="table" tableValues="${r}"/>
+       <feFuncG type="table" tableValues="${g}"/>
+       <feFuncB type="table" tableValues="${b}"/>
+     </feComponentTransfer>
+     <feConvolveMatrix order="3" kernelMatrix="0 -${k} 0 -${k} ${1+4*k} -${k} 0 -${k} 0" divisor="1" preserveAlpha="true"/>
+   </filter>`).join('')
+ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>${filters}</defs></svg>`)
+ document.documentElement.classList.add('photo-ready')
+})()

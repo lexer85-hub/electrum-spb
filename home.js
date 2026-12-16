@@ -6,7 +6,7 @@ const data=[
 ['Фармацевтика','med','Иркутск · 2019','Пар для «Фармасинтеза»','ТЭНовая установка «Гейзер 300Т-ПТ-02» мощностью 300 кВт производит до 400 кг пара в час. Исполнение для закрытых помещений.','farmacevticheskaja-promyshlennost'],
 ['Пищевая отрасль','food','Москва · 2019','Две установки для BIMBO','На предприятии группы BIMBO установлены два парогенератора «Гейзер 945 АЗП» на базе 12 котлов ТЭП60 каждый.','pishhevaja-promyshlennost'],
 ['Производство ЭВВ','plant','Промышленное оборудование','Пар и горячая вода','«Электрум» поставляет предприятиям отрасли парогенерирующее и водонагревательное оборудование.','proizvodstvo-promyshlennyh-evv']]
-const photos={sea:'assets/sea-main.webp',oil:'assets/oil-headers2-scaled.webp',atom:'assets/atomic-main.webp',med:'assets/med-header-scaled.webp',food:'assets/food-headers-scaled.webp',plant:'assets/production.webp'}
+const photos={sea:'assets/sea-main.webp',oil:'assets/oil-headers2-scaled.webp',atom:'assets/atomic-main.webp',med:'assets/med-header-scaled.webp',food:'assets/food-headers-scaled.webp',plant:'assets/plant-daylight.webp'}
 $('.sectors').innerHTML=data.map((d,i)=>'<button onclick="sector('+i+')">'+d[0]+'</button>').join('')
 $('.sectorSelect select').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('')
 function sector(i){
