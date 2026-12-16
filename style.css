@@ -117,3 +117,10 @@ footer .row{padding:24px 0;border-top:1px solid #ffffff44;font-size:14px}
 .related{font-weight:600;gap:28px}
 .article+section{padding-top:0}
 @media(max-width:720px){.lead{display:block}.lead img{max-height:300px}}
+.production{position:relative;isolation:isolate;padding:clamp(54px,12.5vw,170px) 0 clamp(54px,10.2vw,139px)}
+.pipes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.production h2{margin-bottom:20px}
+.production .make{margin-top:0;font-weight:500;gap:54px 1%}
+.production .make>div{gap:22px}
+.production .make img{width:61px;height:61px}
+@media(max-width:600px){.production .make{row-gap:32px}}
