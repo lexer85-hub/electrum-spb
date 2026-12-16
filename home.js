@@ -120,7 +120,25 @@ expand.onclick=async()=>{
 if(!document.fullscreenEnabled&&!film.webkitEnterFullscreen)expand.hidden=true
 document.addEventListener('fullscreenchange',()=>expand.setAttribute('aria-label',document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран'))
 
-const images=all('.gallery img')
+const stops=all('.tour-list button')
+const images=stops.map(button=>button.querySelector('img'))
+const stage=$('.tour-zoom img'), story=$('.tour-story')
+let selected=0
+function tour(index){
+ selected=index%stops.length
+ const button=stops[selected], img=images[selected]
+ stops.forEach((item,i)=>item.setAttribute('aria-pressed',i===selected))
+ stage.src=img.src
+ stage.alt=img.alt
+ story.querySelector('.label').textContent=String(selected+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0')
+ story.querySelector('h3').textContent=button.dataset.title
+ story.querySelector('p').textContent=button.dataset.text
+ story.querySelector('small').hidden=!img.src.endsWith('/kompas-ascon.png')
+ $('.tour-next').textContent=selected===stops.length-1?'К началу':'Далее'
+}
+stops.forEach((button,i)=>button.onclick=()=>tour(i))
+$('.tour-next').onclick=()=>tour(selected+1)
+tour(0)
 let current=0
 function photo(i){
  current=(i+images.length)%images.length
@@ -132,18 +150,18 @@ function photo(i){
  $('#body button').onclick=()=>photo(current-1)
  $('#body button:last-child').onclick=()=>photo(current+1)
 }
-images.forEach((img,i)=>img.parentElement.onclick=()=>{
+$('.tour-zoom').onclick=()=>{
  dlg.classList.add('viewer')
- photo(i)
+ photo(selected)
  dlg.showModal()
  syncPlayback()
-})
+}
 dlg.addEventListener('keydown',e=>{
  if(!dlg.classList.contains('viewer'))return
  if(e.key==='ArrowRight')photo(current+1)
  if(e.key==='ArrowLeft')photo(current-1)
 })
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
-dlg.addEventListener('close',()=>{dlg.classList.remove('viewer');syncPlayback()})
+dlg.addEventListener('close',()=>{if(dlg.classList.contains('viewer'))tour(current);dlg.classList.remove('viewer');syncPlayback()})
 film.addEventListener('playing',()=>film.classList.add('ready'),{once:true})
 $('.play').addEventListener('click',()=>{manualPause=false;started=true;if(inView)syncPlayback()})
