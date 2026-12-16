@@ -12,7 +12,23 @@ $('.sectorSelect select').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d[0
 function sector(i){
  $('.sectorSelect select').value=i
  all('.sectors button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ const panel=$('.case')
+ const prior=panel.querySelector('img:not(.previous)')
+ if(prior && prior.getAttribute('src')===photos[data[i][1]])return
  let d=data[i];$('.case').innerHTML='<img loading="lazy" alt="" src="'+photos[d[1]]+'"><div class="label">'+d[2]+'</div><h2>'+d[3]+'</h2><p>'+d[4]+'</p><a class="arr" href="./'+d[5]+'/">Подробнее об отрасли</a>'
+ if(prior && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const fresh=panel.querySelector('img')
+   fresh.loading='eager'
+   prior.className='previous'
+   panel.append(prior)
+   panel.classList.add('switching')
+   const finish=()=>{
+     if(!panel.contains(prior))return
+     prior.style.opacity='0'
+     setTimeout(()=>prior.remove(),550)
+   }
+   fresh.decode().then(finish,finish)
+ }
 }
 sector(0)
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
@@ -34,7 +50,8 @@ $('#pick').onsubmit=e=>{
 }
 
 const factory=$('#factory'), pause=$('#pause'), expand=$('#expand')
-const autoAllowed=!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+motionPreference.addEventListener('change',syncPlayback)
 let inView=false,manualPause=false,started=false
 function reflectPlayback(){
  pause.textContent=film.paused?'▶':'Ⅱ'
@@ -42,7 +59,7 @@ function reflectPlayback(){
 }
 function syncPlayback(){
  if(document.hidden||!inView||manualPause||dlg.open){film.pause();return}
- if(!autoAllowed&&!started)return
+ if((motionPreference.matches||navigator.connection?.saveData)&&!started){film.pause();return}
  if(!film.src)film.src=film.dataset.src
  film.play().catch(reflectPlayback)
 }
