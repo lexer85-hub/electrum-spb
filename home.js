@@ -18,9 +18,9 @@ sector(0)
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 function popup(s){$('#body').innerHTML=s;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function ask(subject='Запрос на подбор оборудования'){
- const link='mailto:baltic@termal.ru?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Добрый день!\n\nЗадача: \nРасход пара, кг/ч: \nДавление, МПа: \nДоступная мощность, кВт: \nУсловия эксплуатации: \nКонтактный телефон: ')
- popup('<h2>Связаться с инженером</h2><p>'+subject+'</p><p>Откроется черновик письма на <b>baltic@termal.ru</b>. Заполните известные параметры и приложите ТЗ, если оно есть.</p><div class="actions"><a class="btn arr" href="'+link+'">Открыть почту</a><a href="tel:+78125660297">+7 812 566-02-97</a></div>')
+function ask(subject){
+ if(dlg.open)dlg.close()
+ openLetter(subject)
 }
 const models=[[100,135,1],[160,216,1],[200,270,1],[400,540,1],[30,40,2],[60,81,2],[90,121,2],[120,162,2],[180,243,2]]
 $('#pick').onsubmit=e=>{

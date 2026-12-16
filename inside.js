@@ -1,0 +1,58 @@
+const menu = document.getElementById('menu')
+const nav = document.getElementById('nav')
+function closeMenu(){nav.classList.remove('open'); menu.setAttribute('aria-expanded','false')}
+menu.onclick = () => menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+nav.onclick = closeMenu
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
+const tabs = document.querySelectorAll('.tabs a')
+function selectTab() {
+  const active = [...tabs].find(tab => tab.hash === location.hash) || tabs[0]
+  for (const tab of tabs) {
+    document.querySelector(tab.hash).hidden = tab !== active
+    if (tab === active) tab.setAttribute('aria-current', 'true')
+    else tab.removeAttribute('aria-current')
+  }
+}
+selectTab()
+window.addEventListener('hashchange', selectTab)
+for (const tab of tabs) tab.onclick = event => {
+  event.preventDefault()
+  history.replaceState(null, '', tab.hash)
+  selectTab()
+}
+
+for (const button of document.querySelectorAll('.map')) button.onclick = () => {
+  const map = document.createElement('iframe')
+  map.title = 'Яндекс Карты'
+  map.src = button.dataset.map
+  button.replaceWith(map)
+}
+
+const photos = [...document.querySelectorAll('main .article a:has(img),main .article .wrap>img,main .product>img')]
+if(photos.length){
+ const view=document.createElement('dialog')
+ view.className='viewer'
+ view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущее фото">←</button><span></span><button aria-label="Следующее фото">→</button></div>'
+ document.body.append(view)
+ let current=0
+ function displayPhoto(index){
+   current=(index+photos.length)%photos.length
+   const item=photos[current]
+   view.querySelector('img').src=item.href||item.src
+   view.querySelector('span').textContent=(current+1)+' / '+photos.length
+   if(!view.open)view.showModal()
+ }
+ photos.forEach((item,index)=>{
+   if(!item.href){
+     item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','Увеличить фотографию')
+     item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();displayPhoto(index)}}
+   }
+   item.onclick=e=>{e.preventDefault();displayPhoto(index)}
+ })
+ view.querySelector('.close').onclick=()=>view.close()
+ view.querySelector('.row').hidden=photos.length===1
+ view.querySelector('.row button').onclick=()=>displayPhoto(current-1)
+ view.querySelector('.row button:last-child').onclick=()=>displayPhoto(current+1)
+ view.onkeydown=e=>{if(e.key==='ArrowRight')displayPhoto(current+1);if(e.key==='ArrowLeft')displayPhoto(current-1)}
+ view.onclick=e=>{if(e.target===view)view.close()}
+}

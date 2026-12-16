@@ -209,3 +209,21 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 .factory video{opacity:0;transition:opacity .45s}
 .factory video.ready{opacity:1}
 @media(prefers-reduced-motion:reduce){.factory video{transition:none}}
+.clients{gap:26px 34px}
+.clients img{height:74px}
+.clients .av,.clients .evo,.clients .inteo,.clients .zbkit,.clients .eurosibenergo,.clients .surgut{padding:9px}
+.clients .gazprom-invest,.clients .uralmash,.clients .kristall{transform:scale(1.14)}
+.bluebrand{background:#005e9a;isolation:isolate;outline:2px solid white;outline-offset:-1px}
+.clients .bluebrand img{display:block;background:white;filter:brightness(.83) contrast(2.4);mix-blend-mode:screen}
+@media(max-width:700px){.clients{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.clients img{height:66px}}
+
+.warehouse{background:var(--wash)}
+.warehouse .w{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:5%}
+.warehouse h2{margin:18px 0 24px}
+.warehouse p{font-size:17px;color:var(--muted);max-width:48ch;margin-bottom:16px}
+.warehouse .street{font:650 24px Exo;color:var(--ink)}
+.warehouse p a{font-weight:bold;white-space:nowrap;color:var(--nav)}
+.warehouse .actions{margin-top:24px;gap:20px}
+.warehouse iframe{display:block;width:100%;height:420px;border:none;border-radius:8px;background:#d9e8ef}
+@media(max-width:970px){.warehouse .w{grid-template-columns:1fr;gap:28px}.warehouse iframe{height:330px}}
+@media(max-width:560px){.warehouse iframe{height:285px}.warehouse .label{font-size:10px}.warehouse .street{font-size:21px}}
