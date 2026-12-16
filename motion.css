@@ -57,7 +57,7 @@ header .reading{position:absolute;inset:auto 0 -2px;height:3px;transform-origin:
  .factory.entered:before{animation:unveil 1.1s ease-out both}
  .factory.entered .w{animation:rise .8s .18s backwards}
  .factory video.ready{transition:opacity .85s}
- .case.switching>:not(img){animation:rise .39s ease-out}
+ .case-copy.switching{animation:rise .39s ease-out}
 
  .to-top:not([hidden]){animation:rise .25s ease-out}
  .project-view[open]{animation:rise .24s ease-out}

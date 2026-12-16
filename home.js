@@ -6,8 +6,16 @@ const data=[
 ['Фармацевтика','med','Иркутск · 2019','Пар для «Фармасинтеза»','ТЭНовая установка «Гейзер 300Т-ПТ-02» мощностью 300 кВт производит до 400 кг пара в час. Исполнение для закрытых помещений.','farmacevticheskaja-promyshlennost'],
 ['Пищевая отрасль','food','Москва · 2019','Две установки для BIMBO','На предприятии группы BIMBO установлены два парогенератора «Гейзер 945 АЗП» на базе 12 котлов ТЭП60 каждый.','pishhevaja-promyshlennost'],
 ['Производство ЭВВ','plant','Промышленное оборудование','Пар и горячая вода','«Электрум» поставляет предприятиям отрасли парогенерирующее и водонагревательное оборудование.','proizvodstvo-promyshlennyh-evv']]
-const photos={sea:'assets/sea-main.webp',oil:'assets/oil-headers2-scaled.webp',atom:'assets/atomic-main.webp',med:'assets/med-header-scaled.webp',food:'assets/food-headers-scaled.webp',plant:'assets/plant-daylight.webp'}
-$('.sectors').innerHTML=data.map((d,i)=>'<button onclick="sector('+i+')">'+d[0]+'</button>').join('')
+const photos={sea:'assets/sea-header5-scaled.webp',oil:'assets/oil-headers2-scaled.webp',atom:'assets/oil-header-1-scaled.webp',med:'assets/med-header-scaled.webp',food:'assets/food-headers-scaled.webp',plant:'assets/plant-daylight.webp'}
+const sectorIcons=[
+ '<path d="M3 13l9-4 9 4-3 5M6 18l-3-5m4-2V6h10v5M12 6V3m0 6v8M2 20q2 2 5 0t5 0 5 0 5 0"/>',
+ '<path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM8.5 14a4 4 0 0 0 3 3.5"/>',
+ '<circle cx="12" cy="12" r="1" fill="currentColor"/>'+[0,60,120].map(a=>`<ellipse cx="12" cy="12" rx="10.8" ry="4.3" transform="rotate(${a} 12 12)"/>`).join(''),
+ '<path d="M9 3h6m-5 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10"/>',
+ '<path d="M12 22V9m0 1Q7 6 12 2q5 4 0 8Zm0 5Q5 15 5 8q7 1 7 7Zm0 0q7 0 7-7-7 1-7 7Zm0 6q-7 0-7-6 7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Z"/>',
+ '<path d="M3 21V4h4l1 9 6-4v4l7-4v12ZM7 17h1m4 0h1m4 0h1"/>'
+]
+$('.sectors').innerHTML=data.map((d,i)=>`<button onclick="sector(${i})"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${sectorIcons[i]}</svg>${d[0]}</button>`).join('')
 $('.sectorSelect select').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('')
 function sector(i){
  $('.sectorSelect select').value=i
@@ -15,13 +23,14 @@ function sector(i){
  const panel=$('.case')
  const prior=panel.querySelector('img:not(.previous)')
  if(prior && prior.getAttribute('src')===photos[data[i][1]])return
- let d=data[i];$('.case').innerHTML='<img loading="lazy" alt="" src="'+photos[d[1]]+'"><div class="label">'+d[2]+'</div><h2>'+d[3]+'</h2><p>'+d[4]+'</p><a class="arr" href="./'+d[5]+'/">Подробнее об отрасли</a>'
+ const d=data[i]
+ panel.innerHTML=`<div class="case-photo"><img loading="lazy" alt="" src="${photos[d[1]]}"></div><div class="case-copy"><div class="label">${d[2]}</div><h3>${d[3]}</h3><p>${d[4]}</p><a href="./${d[5]}/">Подробнее об отрасли</a></div>`
  if(prior && !matchMedia('(prefers-reduced-motion: reduce)').matches){
    const fresh=panel.querySelector('img')
    fresh.loading='eager'
    prior.className='previous'
-   panel.append(prior)
-   panel.classList.add('switching')
+   fresh.after(prior)
+   panel.querySelector('.case-copy').classList.add('switching')
    const finish=()=>{
      if(!panel.contains(prior))return
      prior.style.opacity='0'
