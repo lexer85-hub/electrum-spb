@@ -15,12 +15,40 @@ const sectorIcons=[
  '<path d="M12 22V9m0 1Q7 6 12 2q5 4 0 8Zm0 5Q5 15 5 8q7 1 7 7Zm0 0q7 0 7-7-7 1-7 7Zm0 6q-7 0-7-6 7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Z"/>',
  '<path d="M3 21V4h4l1 9 6-4v4l7-4v12ZM7 17h1m4 0h1m4 0h1"/>'
 ]
-$('.sectors').innerHTML=data.map((d,i)=>`<button onclick="sector(${i})"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${sectorIcons[i]}</svg>${d[0]}</button>`).join('')
-$('.sectorSelect select').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('')
+const equipmentIcons=[
+ 'M14 2 4 14h7l-1 8 10-13h-7z',
+ 'M4 3v15a2 2 0 0 0 4 0V6a2 2 0 0 1 4 0v12a2 2 0 0 0 4 0V6a2 2 0 0 1 4 0v15',
+ 'M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10M7 3h4v4H7zM13 10h4v4h-4zM7 17h4v4H7z',
+ 'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM9 15h6m-3-3v6',
+ 'M3 20h18M6 16c5-5-5-7 0-12m6 12c5-5-5-7 0-12m6 12c5-5-5-7 0-12',
+ 'M3 4h18l-7 9v6l-4 2v-8zM7 8h10',
+ 'M3 5h18v14H3zM6 19v2m12-2v2M7 9v6m5-6v6m5-6v6',
+ 'M2 20V7l10-4 10 4v13zM9 20v-9h6v9M5 11v3m14-3v3',
+ 'M4 3h16v18H4zM8 7h8m-8 4h2m4 0h2m-8 4h2m4 0h2'
+].map(path=>`<path d="${path}"/>`)
+function setupPanel(root,names,icons,render){
+ const menu=root.querySelector('.sectors'), select=root.querySelector('select')
+ menu.innerHTML=names.map((name,i)=>`<button><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>${name}</button>`).join('')
+ const buttons=[...menu.children]
+ function choose(i){
+   select.selectedIndex=i
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+   render(i)
+ }
+ buttons.forEach((button,i)=>{
+   select.add(new Option(names[i],i))
+   button.onclick=()=>choose(i)
+ })
+ select.onchange=()=>choose(select.selectedIndex)
+ select.parentElement.hidden=false
+ choose(0)
+}
+const equipment=all('#catalog article')
+setupPanel($('#catalog'),equipment.map(el=>el.dataset.name),equipmentIcons,i=>{
+ equipment.forEach((el,j)=>el.hidden=j!==i)
+})
 function sector(i){
- $('.sectorSelect select').value=i
- all('.sectors button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
- const panel=$('.case')
+ const panel=$('#projects .case')
  const prior=panel.querySelector('img:not(.previous)')
  if(prior && prior.getAttribute('src')===photos[data[i][1]])return
  const d=data[i]
@@ -39,7 +67,7 @@ function sector(i){
    fresh.decode().then(finish,finish)
  }
 }
-sector(0)
+setupPanel($('#projects'),data.map(d=>d[0]),sectorIcons,sector)
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 function popup(s){$('#body').innerHTML=s;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
@@ -53,7 +81,7 @@ $('#pick').onsubmit=e=>{
  let n=Number($('input').value),kind=$('#pick select').selectedIndex
  const list=models.filter(([k,v,t])=>v>=n&&(!kind||kind===t)).sort((a,b)=>a[1]-b[1])
  let s='<h2>От '+n+' кг/ч сухого пара</h2><p>'+(list.length?'Серийные модели с указанной или большей производительностью. Подбор предварительный. Уточните давление, параметры воды и электропитания у инженера.':'Среди девяти серийных моделей нет совпадений. Запросите индивидуальный подбор.')+'</p>'
- for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>'+v+' кг/ч · '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/#info1">Характеристики →</a></div>'}
+ for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>'+v+' кг/ч · '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/#info1">Характеристики</a></div>'}
  popup(s+'<button class="btn" id="request">Запросить подбор</button>')
  $('#request').onclick=()=>ask('Подбор парогенератора от '+n+' кг/ч'+(kind?' · '+$('#pick select').value:''))
 }
@@ -97,7 +125,7 @@ let current=0
 function photo(i){
  current=(i+images.length)%images.length
  const item=images[current]
- $('#body').innerHTML='<img alt=""><div class="row"><button aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button aria-label="Следующая фотография">→</button></div>'
+ $('#body').innerHTML='<img alt=""><div class="row"><button aria-label="Предыдущая фотография">Назад</button><span aria-live="polite"></span><button aria-label="Следующая фотография">Далее</button></div>'
  $('#body img').src=item.src
  $('#body img').alt=item.alt
  $('#body span').textContent=(current+1)+' / '+images.length+' · '+item.alt

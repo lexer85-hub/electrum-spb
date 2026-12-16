@@ -9,7 +9,7 @@
  top.className = 'to-top'
  top.hidden = true
  top.setAttribute('aria-label','В начало страницы')
- top.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l7-7 7 7M12 5v15"/></svg>'
+ top.textContent = 'Наверх'
  top.onclick = () => {
    header.querySelector('a').focus({preventScroll:true})
    window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
@@ -100,7 +100,7 @@
  const view=document.createElement('dialog')
  view.className='viewer project-view'
  view.setAttribute('aria-labelledby','project-name')
- view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущий проект">←</button><div class="caption" aria-live="polite"><small></small><h3 id="project-name"></h3><a>Подробнее о проекте →</a></div><button aria-label="Следующий проект">→</button></div>'
+ view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущий проект">Назад</button><div class="caption" aria-live="polite"><small></small><h3 id="project-name"></h3><a>Подробнее о проекте</a></div><button aria-label="Следующий проект">Далее</button></div>'
  document.body.append(view)
  const prev=view.querySelector('.row button'), next=view.querySelector('button:last-child')
  const image=view.querySelector('img')

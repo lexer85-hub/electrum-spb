@@ -32,7 +32,7 @@ const photos = [...document.querySelectorAll('main .article a:has(img),main .art
 if(photos.length){
  const view=document.createElement('dialog')
  view.className='viewer'
- view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущее фото">←</button><span></span><button aria-label="Следующее фото">→</button></div>'
+ view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущее фото">Назад</button><span></span><button aria-label="Следующее фото">Далее</button></div>'
  document.body.append(view)
  let current=0
  function displayPhoto(index){

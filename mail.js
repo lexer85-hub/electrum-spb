@@ -11,9 +11,9 @@
     <div role="status"></div>
     <p>Выберите, где открыть письмо. Если нужно, приложите ТЗ и отправьте письмо из своей почты.</p>
     <div class="providers">
-      <a target="_blank" rel="noopener noreferrer">Яндекс Почта ↗</a>
-      <a target="_blank" rel="noopener noreferrer">Почта Mail ↗</a>
-      <a target="_blank" rel="noopener noreferrer">Gmail ↗</a>
+      <a target="_blank" rel="noopener noreferrer">Яндекс Почта</a>
+      <a target="_blank" rel="noopener noreferrer">Почта Mail</a>
+      <a target="_blank" rel="noopener noreferrer">Gmail</a>
       <a>Приложение на устройстве</a>
     </div>
     <p>Если черновик не открылся, скопируйте адрес или позвоните <a href="tel:+78125660297">+7 812 566-02-97</a>.</p>`

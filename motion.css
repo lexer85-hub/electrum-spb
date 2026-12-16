@@ -35,7 +35,7 @@ header .reading{position:absolute;inset:auto 0 -2px;height:3px;transform-origin:
 .cases .project{display:flex;flex-direction:column;gap:14px;min-width:0}
 .project .project-photo{position:relative;display:block;width:100%;margin-bottom:8px;overflow:hidden;border-radius:6px;cursor:zoom-in}
 .project .project-photo img{display:block;margin:0}
-.project-photo:after{content:"⤢";display:grid;place-items:center;position:absolute;bottom:12px;right:12px;color:white;font:24px/1 Arial;background:#032840bf;border-radius:50%;width:38px;height:38px}
+.project-photo:after{content:"+";display:grid;place-items:center;position:absolute;bottom:12px;right:12px;color:white;font:24px/1 Arial;background:#032840bf;border-radius:50%;width:38px;height:38px}
 .cases .project a{display:inline-flex;flex-direction:row;align-self:start;margin-top:auto}
 .project a:hover{text-decoration:underline}
 .project-view .row{justify-content:space-between}
@@ -66,10 +66,10 @@ header .reading{position:absolute;inset:auto 0 -2px;height:3px;transform-origin:
  @keyframes unveil{from{opacity:.86}to{opacity:0}}
 
  @media(hover:hover) and (pointer:fine){
-  :is(.tile,.catalog>a,.small>a){transition:transform .3s ease,box-shadow .3s,border-color .3s}
-  :is(.tile,.catalog>a,.small>a) img{transition:transform .45s ease}
-  :is(.tile,.catalog>a,.small>a):is(:hover,:focus-visible){transform:translateY(-5px);box-shadow:0 15px 32px #003d6419}
-  :is(.tile,.catalog>a,.small>a):is(:hover,:focus-visible) img{transform:scale(1.055)}
+  :is(.catalog>a,.small>a){transition:transform .3s ease,box-shadow .3s,border-color .3s}
+  :is(.catalog>a,.small>a) img{transition:transform .45s ease}
+  :is(.catalog>a,.small>a):is(:hover,:focus-visible){transform:translateY(-5px);box-shadow:0 15px 32px #003d6419}
+  :is(.catalog>a,.small>a):is(:hover,:focus-visible) img{transform:scale(1.055)}
   .project-photo:after{transition:background .25s}
   .project-photo:hover:after{background:var(--nav)}
  }
@@ -104,3 +104,22 @@ img:is([src*="/6.27_"],[src*="/marin-"],[src*="/elektr"],[src*="/specialnye-"],[
 .gallery img[src*="/panel-"]{rotate:-1.6deg;scale:1.09;object-position:50% 56%}
 .gallery img[src*="/6.43_1."]{rotate:-1.4deg;scale:1.06}
 .cases img[src$="/9.2.6.webp"]{object-position:50% 58%}
+
+/* Text links share the accent of the industry panel. */
+.more,.case a,.catalog b,.inside main a:not(.btn,.tabs a,.years a,.grid>a,:has(img)),footer a:not(:has(img)),header :is(nav,.contact) a,.warehouse p a,.project-view a,.write-mail p a,.result a{
+ text-decoration-line:underline;
+ text-decoration-color:var(--sky);
+ text-decoration-thickness:2px;
+ text-underline-offset:.32em;
+ text-decoration-skip-ink:auto;
+}
+.more,.catalog b,.case a{align-self:flex-start;border:0;color:var(--nav);font:650 17px/1.45 Exo,Arial,sans-serif}
+.case a:hover,.more:hover,.cases .project a:hover b,body a:hover:not(.btn):not(:has(img)){text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:.32em}
+body .to-top{width:auto;height:40px;padding:0 15px;border-radius:20px;font:650 15px Exo,Arial,sans-serif}
+dialog.viewer .row button{width:auto;height:42px;border-radius:6px;padding:0 12px;font:600 16px Exo,Arial,sans-serif}
+@media(max-width:560px){
+ dialog.viewer .row{display:grid;grid-template-columns:1fr 1fr}
+ dialog.viewer .row[hidden]{display:none}
+ dialog.viewer .row>:nth-child(2){grid-area:1/1/2/3}
+ dialog.viewer img{height:55dvh}
+}
