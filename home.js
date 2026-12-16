@@ -133,7 +133,6 @@ function tour(index){
  story.querySelector('.label').textContent=String(selected+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0')
  story.querySelector('h3').textContent=button.dataset.title
  story.querySelector('p').textContent=button.dataset.text
- story.querySelector('small').hidden=!img.src.endsWith('/kompas-pipes.png')
  $('.tour-next').textContent=selected===stops.length-1?'К началу':'Далее'
 }
 stops.forEach((button,i)=>button.onclick=()=>tour(i))
