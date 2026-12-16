@@ -154,6 +154,11 @@
 
 // Photo rendering presets. Keep the original documentation and zoom sources intact.
 ;(() => {
+ // Avoid seams between SVG filter tiles in WebKit.
+ if(navigator.vendor === 'Apple Computer, Inc.' || CSS.supports('-webkit-touch-callout','none')){
+   document.documentElement.classList.add('photo-ready','native-grades')
+   return
+ }
  const presets = {
    steel: [.085, '0 .195 .483 .786 .985', '.009 .211 .503 .805 1', '.023 .228 .527 .827 1'],
    daylight: [.12, '0 .218 .502 .794 1', '.006 .224 .51 .797 1', '.014 .232 .525 .81 1'],

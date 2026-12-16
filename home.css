@@ -242,3 +242,10 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
  #catalog .sectorSelect{min-width:0}
  #catalog .panel{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:971px){
+ #catalog .panel{grid-template-columns:68% 32%}
+ #catalog .equipment{grid-area:1/1}
+ #catalog .sectors{grid-area:1/2;border-right:none;border-left:1px solid var(--line)}
+}
+@media(min-width:971px) and (max-width:1060px){#catalog .panel{grid-template-columns:65% 35%}}
+.equipment img[src*="/render-"]{padding-inline:6%}
