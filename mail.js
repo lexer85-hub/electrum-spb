@@ -34,7 +34,7 @@
     group.className = 'contact-channels'
     footerMail.replaceWith(group)
     group.append(footerMail, link.cloneNode(true))
-    email.after(link.cloneNode(true))
+    box.append(link.cloneNode(true))
     const office = document.querySelector('.address a[href^="mailto:"]')
     link.classList.add('max-consult')
     link.innerHTML = '<span>Мы в MAX<small>Напишите нам — быстро поможем подобрать оборудование.</small></span>'
