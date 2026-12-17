@@ -18,3 +18,9 @@ dialog.write-mail{width:min(92vw,410px);padding:24px;border-radius:12px;backgrou
 .write-mail span{font:14px/1.4 Arial,sans-serif;color:var(--muted)}
 .write-mail strong{display:block;color:var(--nav);font:650 18px/1.4 Exo,Arial,sans-serif}
 @media(max-width:400px){dialog.write-mail{padding:18px 15px}.write-mail a{padding:11px 12px}.write-mail .dismiss{top:8px;right:4px}}
+
+a.max-contact[aria-disabled]{cursor:default;text-decoration:none!important;color:var(--muted)}
+.write-mail a.max-contact[aria-disabled],.address a.max-contact[aria-disabled]{background:#f1f5f8}
+.max-soon{font:600 12px/1.5 Exo,Arial,sans-serif;background:#dce9f1;color:var(--muted);padding:2px 7px;border-radius:5px}
+.write-mail .max-soon{margin-left:auto}
+@media(max-width:365px){.write-mail .max-contact{font-size:16px;gap:8px}}

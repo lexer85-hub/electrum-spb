@@ -16,13 +16,19 @@
     <a href="tel:+74951081168">${phone}<span>Москва<strong>+7 495 108-11-68</strong></span></a>`
   document.body.append(box)
   const email = box.querySelector('.by-email')
-  if (maxProfile) {
+  {
     const link = document.createElement('a')
     link.className = 'max-contact'
-    link.href = maxProfile
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
+    if (maxProfile) {
+      link.href = maxProfile
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+    } else {
+      link.setAttribute('role', 'link')
+      link.setAttribute('aria-disabled', 'true')
+    }
     link.textContent = 'Написать в MAX'
+    if (!maxProfile) link.insertAdjacentHTML('beforeend', '<small class="max-soon">Скоро</small>')
     const footerMail = document.querySelector('footer .row a[href^="mailto:"]')
     const group = document.createElement('div')
     group.className = 'contact-channels'
@@ -32,6 +38,7 @@
     const office = document.querySelector('.address a[href^="mailto:"]')
     link.classList.add('max-consult')
     link.innerHTML = '<span>Мы в MAX<small>Напишите нам — быстро поможем подобрать оборудование.</small></span>'
+    if (!maxProfile) link.innerHTML = '<span>Мы в MAX<small>Скоро здесь можно будет получить консультацию по подбору оборудования.</small></span>'
     office?.closest('p')?.after(link)
   }
   box.querySelector('.dismiss').onclick = () => box.close()
