@@ -1,59 +1,51 @@
 ;(() => {
   const recipient = 'baltic@termal.ru'
+  const maxProfile = ''
   const box = document.createElement('dialog')
   box.className = 'write-mail'
   box.setAttribute('aria-labelledby', 'write-title')
+  const phone = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>'
   box.innerHTML = `
     <button type="button" aria-label="Закрыть" class="dismiss">×</button>
-    <h2 id="write-title">Написать инженеру</h2>
-    <p class="topic"></p>
-    <div class="recipient"><input aria-label="Адрес получателя" readonly value="${recipient}"><button type="button">Скопировать</button></div>
-    <div role="status"></div>
-    <p>Выберите, где открыть письмо. Если нужно, приложите ТЗ и отправьте письмо из своей почты.</p>
-    <div class="providers">
-      <a target="_blank" rel="noopener noreferrer">Яндекс Почта</a>
-      <a target="_blank" rel="noopener noreferrer">Почта Mail</a>
-      <a target="_blank" rel="noopener noreferrer">Gmail</a>
-      <a>Приложение на устройстве</a>
-    </div>
-    <p>Если черновик не открылся, скопируйте адрес или позвоните <a href="tel:+78125660297">+7 812 566-02-97</a>.</p>`
+    <h2 id="write-title">Связаться с инженером</h2>
+    <a class="by-email" href="mailto:${recipient}">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      <span>Электронная почта<strong>${recipient}</strong></span>
+    </a>
+    <a href="tel:+78125660297">${phone}<span>Санкт-Петербург<strong>+7 812 566-02-97</strong></span></a>
+    <a href="tel:+74951081168">${phone}<span>Москва<strong>+7 495 108-11-68</strong></span></a>`
   document.body.append(box)
-  const status = box.querySelector('[role=status]')
+  const email = box.querySelector('.by-email')
+  if (maxProfile) {
+    const link = document.createElement('a')
+    link.className = 'max-contact'
+    link.href = maxProfile
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = 'Написать в MAX'
+    const footerMail = document.querySelector('footer .row a[href^="mailto:"]')
+    const group = document.createElement('div')
+    group.className = 'contact-channels'
+    footerMail.replaceWith(group)
+    group.append(footerMail, link.cloneNode(true))
+    email.after(link.cloneNode(true))
+    const office = document.querySelector('.address a[href^="mailto:"]')
+    link.classList.add('max-consult')
+    link.innerHTML = '<span>Мы в MAX<small>Напишите нам — быстро поможем подобрать оборудование.</small></span>'
+    office?.closest('p')?.after(link)
+  }
   box.querySelector('.dismiss').onclick = () => box.close()
   box.onclick = e => { if (e.target === box) box.close() }
-  box.querySelector('.recipient button').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(recipient)
-      status.textContent = 'Адрес скопирован'
-    } catch {
-      const field = box.querySelector('input')
-      field.focus()
-      field.select()
-      status.textContent = 'Адрес выделен. Выберите «Копировать».'
-    }
-  }
   window.openLetter = (subject = 'Запрос на подбор оборудования') => {
-    status.textContent = ''
-    box.querySelector('.topic').textContent = subject
-    const to = encodeURIComponent(recipient)
-    const topic = encodeURIComponent(subject)
-    const text = encodeURIComponent('Добрый день!\r\n\r\n' + subject + '\r\n\r\n')
-    const links = [
-      'https://mail.yandex.ru/compose?to='+to+'&subject='+topic+'&body='+text,
-      'https://e.mail.ru/compose/?to='+to+'&subject='+topic+'&body='+text,
-      'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+topic+'&body='+text,
-      'mailto:'+recipient+'?subject='+topic+'&body='+text
-    ]
-    box.querySelectorAll('.providers a').forEach((a,i)=>a.href=links[i])
+    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject)
     box.showModal()
     box.scrollTop = 0
   }
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="mailto:baltic@termal.ru"]')
-    if (!link || box.contains(link) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    const link = e.target.closest('a.btn[href^="mailto:baltic@termal.ru"]')
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     const title = document.querySelector('main h1')?.textContent.trim()
-    const subject = new URL(link.href).searchParams.get('subject')
-    openLetter(subject || (title && link.closest('main.article, .article') ? 'Вопрос по теме «'+title+'»' : undefined))
+    openLetter(new URL(link.href).searchParams.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined))
   })
 })()
