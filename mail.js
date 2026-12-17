@@ -6,8 +6,8 @@
   box.setAttribute('aria-labelledby', 'write-title')
   const phone = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>'
   box.innerHTML = `
-    <button type="button" aria-label="Закрыть" class="dismiss">×</button>
-    <h2 id="write-title">Связаться с инженером</h2>
+    <h2 id="write-title" tabindex="-1" autofocus>Связаться с инженером</h2>
+    <button type="button" aria-label="Закрыть" class="dismiss"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
     <a class="by-email" href="mailto:${recipient}">
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
       <span>Электронная почта<strong>${recipient}</strong></span>

@@ -9,11 +9,14 @@ a.max-consult:hover{background:#dff1fb}
 @media(min-width:761px){footer .row:has(.contact-channels){padding-bottom:42px}}
 
 dialog.write-mail{width:min(92vw,410px);padding:24px;border-radius:12px;background:white;color:var(--ink)}
-.write-mail h2{font:700 clamp(21px,4vw,25px)/1.2 Exo,Arial,sans-serif;margin:0 0 18px;padding-right:24px}
-.write-mail .dismiss{position:absolute;top:12px;right:9px;width:42px;height:42px;color:var(--nav);font:28px Arial}
+.write-mail h2{font:700 clamp(21px,4vw,25px)/1.2 Exo,Arial,sans-serif;margin:0 0 18px;padding-right:24px;outline:none}
+.write-mail .dismiss{position:absolute;top:17px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#637e90}
+.write-mail .dismiss svg{width:18px;height:18px;stroke-linecap:round}
+.write-mail .dismiss:is(:hover,:focus-visible){color:var(--nav);background:var(--wash)}
+.write-mail :is(.dismiss,a):focus-visible{outline:2px solid var(--nav);outline-offset:1px}
 .write-mail a{display:flex;align-items:center;gap:14px;background:var(--wash);padding:12px 16px;border-radius:8px;color:var(--nav);font:650 18px/1.35 Exo,Arial,sans-serif}
 .write-mail a+a{margin-top:8px}
-.write-mail a:hover,.write-mail a:focus-visible{background:#d9effb;text-decoration:none}
+body dialog.write-mail a[href]:is(:hover,:focus-visible){background:#dceef8;text-decoration:none}
 .write-mail svg,.write-mail a.max-contact::before{width:24px;height:24px;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;fill:none}
 .write-mail span{font:14px/1.4 Arial,sans-serif;color:var(--muted)}
 .write-mail strong{display:block;color:var(--nav);font:650 18px/1.4 Exo,Arial,sans-serif}
