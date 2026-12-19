@@ -29,3 +29,11 @@
  .filters output{margin-left:0}
  .grid.publications{row-gap:30px}
 }
+
+@media screen and (min-width:761px){
+ .inside .publications-cover{--fade:linear-gradient(90deg,#032844 max(34%,100% - 1140px),transparent max(59%,100% - 700px))}
+ .inside main .publications-cover>img{max-width:1150px;object-position:75% center}
+}
+@media screen and (max-width:760px){
+ .inside main .publications-cover>img{object-position:75% 20%;height:80%}
+}
