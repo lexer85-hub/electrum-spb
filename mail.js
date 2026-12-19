@@ -40,7 +40,7 @@
     group.className = 'contact-channels'
     footerMail.replaceWith(group)
     group.append(footerMail, link.cloneNode(true))
-    if (maxProfile) box.append(link.cloneNode(true))
+    box.append(link.cloneNode(true))
     const header = document.querySelector('header .contact')
     const call = header.querySelector('a[href^="tel:"]')
     call.className = 'call-office'
@@ -49,8 +49,7 @@
     link.setAttribute('aria-label', maxProfile ? 'Написать в MAX' : 'Написать в MAX — скоро')
     link.firstChild.replaceWith(Object.assign(document.createElement('span'), {textContent:'MAX'}))
     header.classList.add('quick-contact')
-    header.replaceChildren(call)
-    if (maxProfile) header.append(link)
+    header.replaceChildren(call, link)
   }
   box.querySelector('.dismiss').onclick = () => box.close()
   box.onclick = e => { if (e.target === box) box.close() }
