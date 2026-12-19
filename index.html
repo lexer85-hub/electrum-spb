@@ -5,7 +5,7 @@
 
 <link rel="canonical" href="https://electrum-spb.ru/"><link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/exo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=20"><script defer src="home.js?v=19"></script><script defer src="directions.js?v=1"></script>
+<link rel="stylesheet" href="home.css?v=21"><script defer src="home.js?v=20"></script><script defer src="directions.js?v=1"></script>
 <link rel="stylesheet" href="./mail.css?v=19"><script defer src="./mail.js?v=18"></script>
 <link rel="stylesheet" href="./motion.css?v=12"><script defer src="./motion.js?v=11"></script>
 <link rel="stylesheet" href="./consent.css?v=2"><script defer src="./consent.js?v=2"></script>
@@ -45,11 +45,29 @@
 <article data-name="Модульные здания"><img loading="lazy" src="./assets/render-plant-module.webp" alt="Модульное здание — иллюстрация"><div class="case-copy"><div class="label">Модульные решения</div><h3>Блочно-модульные здания</h3><p>Проектирование и изготовление</p><a class="more" href="./katalog/blochno-modulnye-zdanija/">Подробнее об оборудовании</a></div></article>
 <article data-name="Низковольтные устройства"><img loading="lazy" src="./assets/render-switchboard.webp" alt="Низковольтное распределительное устройство — иллюстрация"><div class="case-copy"><div class="label">Электротехника</div><h3>Низковольтные комплектные устройства</h3><p>Распределение электроэнергии</p><a class="more" href="./katalog/nku-nizkovoltnye-komplektnye-ustrojstva/">Подробнее об оборудовании</a></div></article>
 </div></div></div></section>
-<section id="factory" class="factory">
-<video muted playsinline loop preload="none" poster="assets/main-video-preview.webp" data-src="assets/header-3.mp4" aria-label="Сборка, сварка и проверка оборудования на производстве Электрума"></video>
-<div class="w"><div class="label">Электрум</div><h2>Собственное производство</h2>
-<div class="controls"><button id="pause" aria-label="Воспроизвести видео">▶</button>
-<button id="expand" aria-label="На весь экран"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button></div></div></section>
+<section id="production" aria-labelledby="production-title">
+<div id="factory" class="factory">
+<video muted playsinline loop preload="none" data-src="assets/workshop.mp4" aria-label="Этапы производства оборудования"></video>
+<div class="w">
+<div class="row"><h2 id="production-title">Своё производство</h2><div class="controls"><button id="pause" aria-label="Воспроизвести видео">▶</button>
+<button id="expand" aria-label="На весь экран"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button></div></div>
+<div class="steps">
+<article><img loading="lazy" src="assets/render-design-desk.webp" alt="Модель установки на экране"><div class="label">01 / 06</div><h3>Проектирование</h3><p>Инженеры создают 3D-модель установки и готовят чертежи для цеха.</p></article>
+<article><img loading="lazy" src="assets/step-7.jpg" alt="Обработка заготовки на станке"><div class="label">02 / 06</div><h3>Производство деталей</h3><p>На токарном станке обрабатываем заготовки по размерам из чертежей.</p></article>
+<article><img loading="lazy" src="assets/step-11.jpg" alt="Сварщик за работой"><div class="label">03 / 06</div><h3>Сварка труб и фланцев</h3><p>Привариваем фланцы к трубам для соединения участков паропровода.</p></article>
+<article><img loading="lazy" src="assets/step-18.jpg" alt="Монтаж шкафа управления"><div class="label">04 / 06</div><h3>Сборка</h3><p>Устанавливаем аппаратуру в шкаф управления и подключаем кабели.</p></article>
+<article><img loading="lazy" src="assets/step-21.jpg" alt="Панель оператора"><div class="label">05 / 06</div><h3>Контроль качества</h3><p>Проверяем работу автоматики и сверяем показания на панели оператора.</p></article>
+<article><img loading="lazy" src="assets/na-krane-1.webp" alt="Отгрузка модуля"><div class="label">06 / 06</div><h3>Отгрузка заказчику</h3><p>Упаковываем готовый модуль и грузим его на транспортную платформу.</p></article>
+</div>
+<div class="chapters" role="group" aria-label="Этапы производства">
+<button aria-label="1. Проектирование"><span>Проектирование</span><b>01</b></button>
+<button aria-label="2. Производство деталей"><span>Детали</span><b>02</b></button>
+<button aria-label="3. Сварка труб и фланцев"><span>Сварка</span><b>03</b></button>
+<button aria-label="4. Сборка"><span>Сборка</span><b>04</b></button>
+<button aria-label="5. Контроль качества"><span>Контроль</span><b>05</b></button>
+<button aria-label="6. Отгрузка заказчику"><span>Отгрузка</span><b>06</b></button>
+</div>
+</div></div></section>
 <section class="industry" id="projects"><div class="w">
 <div class="intro"><h2>Отрасли и проекты</h2></div>
 <div class="panel"><div class="sectors"></div><label class="sectorSelect">Выберите отрасль<select></select></label><article class="case" aria-live="polite" aria-atomic="true"></article></div></div></section>
@@ -58,21 +76,7 @@
 <a href="./atomnaja-promyshlennost/"><img loading="lazy" src="assets/9.2.6.webp" alt=""><h3>НИТИ им. Александрова</h3><p>«Гейзер-800АЗП» с устройством перегрева пара для института в Сосновом Бору.</p><b class="more">Подробнее</b></a>
 <a href="./2025/09/itogi-osenne-zimnego-perioda-2023-2024/"><img loading="lazy" src="assets/6.40._4.webp" alt=""><h3>Модульные котельные</h3><p>Шесть парогенераторных установок за осенне-зимний период 2023–2024 годов.</p><b class="more">Подробнее</b></a>
 </div></section><section class="info pad"><div class="w"><img loading="lazy" src="assets/laboratory.webp" alt="Испытательная лаборатория"><div><div class="label">Испытания</div><h2>Оборудование для морского регистра</h2><p>Проводим испытания в собственной лаборатории и консультируем по подготовке оборудования и документации.</p><a class="more" href="./2025/09/laboratornye-ispytanija-oborudovanija-dlja-morskogo-registra/">Как проходят испытания</a></div></div></section>
-<section class="w pad" id="production"><div class="heading"><h2>Свое производство</h2><div class="actions"><a class="play" href="#factory"><i>▶</i>Смотреть видео</a></div></div>
-<div class="gallery">
-<div class="tour-stage">
-<button class="tour-zoom" type="button" aria-label="Увеличить изображение"><img loading="lazy" src="assets/render-design-desk.webp" alt="Рабочее место с трёхмерной моделью парогенератора — визуализация"></button>
-<div class="tour-story" aria-live="polite" aria-atomic="true">
-<div class="label">01 / 05</div><h3>Проектирование</h3><p>Инженеры проектируют оборудование в специализированных программах.</p>
-<button class="tour-next" type="button">Далее</button>
-</div></div>
-<div class="tour-list" role="group" aria-label="Сюжеты о производстве">
-<button type="button" data-title="Проектирование" data-text="Инженеры проектируют оборудование в специализированных программах." aria-label="Проектирование"><img loading="lazy" src="assets/render-design-desk.webp" alt="Рабочее место с трёхмерной моделью парогенератора — визуализация"></button>
-<button type="button" data-title="За токарным станком" data-text="На токарном станке обрабатывают металлические заготовки. От точности размеров зависит, как детали встанут на место при сборке." aria-label="Обработка"><img loading="lazy" src="assets/about-2.webp" alt="Токарь обрабатывает деталь в цехе"></button>
-<button type="button" data-title="Сварка труб и фланцев" data-text="Сварщик соединяет трубу с фланцем. Через такие соединения трубопроводы крепят к оборудованию." aria-label="Сварка"><img loading="lazy" src="assets/about-3.webp" alt="Сварщик соединяет трубу с фланцем"></button>
-<button type="button" data-title="Сборка" data-text="Специалисты собирают шкаф управления, устанавливают автоматические выключатели и подключают кабели." aria-label="Сборка"><img loading="lazy" src="assets/render-assembly-panel.webp" alt="Специалист монтирует оборудование в электрическом шкафу"></button>
-<button type="button" data-title="Модуль в цехе" data-text="Для блочно-модульных котельных оборудование собирают внутри утеплённого корпуса. Через открытую дверь видна часть трубопроводов." aria-label="Готовый модуль"><img loading="lazy" src="assets/1280.webp" alt="Модульная установка в производственном цехе"></button>
-</div></div><h2 id="clients" class="clientsTitle">Наши заказчики</h2><div class="clients"><img alt="AV Group" class="av" loading="lazy" src="./assets/clients/av.svg"/><img alt="Кристалл" class="kristall" loading="lazy" src="./assets/clients/kristall.png"/><img alt="Газпром инвест" class="gazprom-invest" loading="lazy" src="./assets/clients/gazprom-invest.png"/><img alt="Татнефть" class="tatneft" loading="lazy" src="./assets/clients/tatneft.jpeg"/><img alt="Интео" class="inteo" loading="lazy" src="./assets/clients/inteo.webp"/><img alt="Эвобласт" class="evo" loading="lazy" src="./assets/clients/evo.svg"/><img alt="Уралмаш НГО Холдинг" class="uralmash" loading="lazy" src="./assets/clients/uralmash.jpeg"/><span class="bluebrand"><img alt="НИТИ" class="niti" loading="lazy" src="./assets/niti.webp"/></span><span class="bluebrand"><img alt="ОКБМ Африкантов" class="afrikantov" loading="lazy" src="./assets/afrikantov-1.webp"/></span><img alt="Фармасинтез" class="pharmasyntez" loading="lazy" src="./assets/clients/pharmasyntez.jpeg"/><img alt="ЗБКИТ" class="zbkit" loading="lazy" src="./assets/clients/zbkit.png"/><img alt="Евросибэнерго" class="eurosibenergo" loading="lazy" src="./assets/clients/eurosibenergo.png"/><img alt="Роснефть" class="rosneft" loading="lazy" src="./assets/clients/rosneft.png"/><img alt="Сургутнефтегаз" class="surgut" loading="lazy" src="./assets/clients/surgut.png"/></div></section><section class="bottom pad"><div class="w row"><div><h2>Есть техническое задание?</h2><p>Укажите расход и давление пара, доступную мощность и условия эксплуатации. К письму можно приложить файл ТЗ.</p></div><button class="btn white" onclick="ask('Расчёт оборудования по техническому заданию')">Заказать расчёт</button></div></section>
+<section class="w pad"><h2 id="clients" class="clientsTitle">Наши заказчики</h2><div class="clients"><img alt="AV Group" class="av" loading="lazy" src="./assets/clients/av.svg"/><img alt="Кристалл" class="kristall" loading="lazy" src="./assets/clients/kristall.png"/><img alt="Газпром инвест" class="gazprom-invest" loading="lazy" src="./assets/clients/gazprom-invest.png"/><img alt="Татнефть" class="tatneft" loading="lazy" src="./assets/clients/tatneft.jpeg"/><img alt="Интео" class="inteo" loading="lazy" src="./assets/clients/inteo.webp"/><img alt="Эвобласт" class="evo" loading="lazy" src="./assets/clients/evo.svg"/><img alt="Уралмаш НГО Холдинг" class="uralmash" loading="lazy" src="./assets/clients/uralmash.jpeg"/><span class="bluebrand"><img alt="НИТИ" class="niti" loading="lazy" src="./assets/niti.webp"/></span><span class="bluebrand"><img alt="ОКБМ Африкантов" class="afrikantov" loading="lazy" src="./assets/afrikantov-1.webp"/></span><img alt="Фармасинтез" class="pharmasyntez" loading="lazy" src="./assets/clients/pharmasyntez.jpeg"/><img alt="ЗБКИТ" class="zbkit" loading="lazy" src="./assets/clients/zbkit.png"/><img alt="Евросибэнерго" class="eurosibenergo" loading="lazy" src="./assets/clients/eurosibenergo.png"/><img alt="Роснефть" class="rosneft" loading="lazy" src="./assets/clients/rosneft.png"/><img alt="Сургутнефтегаз" class="surgut" loading="lazy" src="./assets/clients/surgut.png"/></div></section><section class="bottom pad"><div class="w row"><div><h2>Есть техническое задание?</h2><p>Укажите расход и давление пара, доступную мощность и условия эксплуатации. К письму можно приложить файл ТЗ.</p></div><button class="btn white" onclick="ask('Расчёт оборудования по техническому заданию')">Заказать расчёт</button></div></section>
 <section class="warehouse pad" id="warehouse" aria-labelledby="directions-title"><div class="w">
 <div>
 <h2 id="directions-title">Как добраться</h2>

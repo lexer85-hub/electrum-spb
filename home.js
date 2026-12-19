@@ -70,7 +70,7 @@ function sector(i){
 setupPanel($('#projects'),data.map(d=>d[0]),sectorIcons,sector)
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
-function popup(s){$('#body').innerHTML=s;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function popup(s){$('#body').innerHTML=s;if(!dlg.open)dlg.showModal();syncPlayback();dlg.scrollTop=0}
 function ask(subject,body){
  if(dlg.open)dlg.close()
  openLetter(subject,body)
@@ -98,7 +98,7 @@ function reflectPlayback(){
  pause.setAttribute('aria-label',film.paused?'Воспроизвести видео':'Приостановить видео')
 }
 function syncPlayback(){
- if(document.hidden||!inView||manualPause||dlg.open){film.pause();return}
+ if(!factory.classList.contains("cinema")||document.hidden||!inView||manualPause||dlg.open){film.pause();return}
  if((motionPreference.matches||navigator.connection?.saveData)&&!started){film.pause();return}
  if(!film.src)film.src=film.dataset.src
  film.play().catch(reflectPlayback)
@@ -123,47 +123,58 @@ expand.onclick=async()=>{
 if(!document.fullscreenEnabled&&!film.webkitEnterFullscreen)expand.hidden=true
 document.addEventListener('fullscreenchange',()=>expand.setAttribute('aria-label',document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран'))
 
-const stops=all('.tour-list button')
-const images=stops.map(button=>button.querySelector('img'))
-const stage=$('.tour-zoom img'), story=$('.tour-story')
-let selected=0
-function tour(index){
- selected=index%stops.length
- const button=stops[selected], img=images[selected]
- stops.forEach((item,i)=>item.setAttribute('aria-pressed',i===selected))
- stage.src=img.src
- stage.alt=img.alt
- story.querySelector('.label').textContent=String(selected+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0')
- story.querySelector('h3').textContent=button.dataset.title
- story.querySelector('p').textContent=button.dataset.text
- $('.tour-next').textContent=selected===stops.length-1?'К началу':'Далее'
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
+dlg.addEventListener('close',syncPlayback)
+
+const photosOnly=matchMedia('(max-width:760px), (max-width:960px) and (pointer:coarse)')
+const chapters=all('#factory .chapters button'), slides=all('#factory article')
+const chapterSeconds=5
+let activeStep=-1,failed=false
+function showStep(index){
+ if(index===activeStep)return
+ activeStep=index
+ slides.forEach((slide,i)=>{
+  slide.hidden=i!==index
+  chapters[i].setAttribute('aria-pressed',String(i===index))
+ })
 }
-stops.forEach((button,i)=>button.onclick=()=>tour(i))
-$('.tour-next').onclick=()=>tour(selected+1)
-tour(0)
-let current=0
-function photo(i){
- current=(i+images.length)%images.length
- const item=images[current]
- $('#body').innerHTML='<img alt=""><div class="row"><button aria-label="Предыдущая фотография">Назад</button><span aria-live="polite"></span><button aria-label="Следующая фотография">Далее</button></div>'
- $('#body img').src=item.src
- $('#body img').alt=item.alt
- $('#body span').textContent=(current+1)+' / '+images.length+' · '+item.alt
- $('#body button').onclick=()=>photo(current-1)
- $('#body button:last-child').onclick=()=>photo(current+1)
+function updateChapter(){
+ if(!factory.classList.contains('cinema'))return
+ const position=film.currentTime/chapterSeconds
+ showStep(Math.min(Math.floor(position),slides.length-1))
+ factory.style.setProperty('--played',(position-activeStep)*100+'%')
 }
-$('.tour-zoom').onclick=()=>{
- dlg.classList.add('viewer')
- photo(selected)
- dlg.showModal()
+film.addEventListener('timeupdate',updateChapter)
+film.addEventListener('seeked',updateChapter)
+function chooseStep(index){
+ showStep(index)
+ if(!factory.classList.contains('cinema'))return
+ if(!film.src)film.src=film.dataset.src
+ film.currentTime=index*chapterSeconds
+ updateChapter()
+}
+chapters.forEach((button,i)=>button.onclick=()=>chooseStep(i))
+function setFactoryMode(){
+ const cinema=!photosOnly.matches&&!failed
+ factory.classList.add('interactive')
+ factory.classList.toggle('cinema',cinema)
+ showStep(Math.max(0,activeStep))
+ if(!cinema&&film.src){
+  film.pause()
+  film.removeAttribute('src')
+  film.load()
+ }else if(cinema&&activeStep>0)chooseStep(activeStep)
  syncPlayback()
 }
-dlg.addEventListener('keydown',e=>{
- if(!dlg.classList.contains('viewer'))return
- if(e.key==='ArrowRight')photo(current+1)
- if(e.key==='ArrowLeft')photo(current-1)
-})
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
-dlg.addEventListener('close',()=>{if(dlg.classList.contains('viewer'))tour(current);dlg.classList.remove('viewer');syncPlayback()})
-film.addEventListener('playing',()=>film.classList.add('ready'),{once:true})
-$('.play').addEventListener('click',()=>{manualPause=false;started=true;if(inView)syncPlayback()})
+film.onerror=()=>{if(film.hasAttribute('src')){failed=true;setFactoryMode()}}
+photosOnly.addEventListener('change',setFactoryMode)
+setFactoryMode()
+let touchStart
+const strip=$('#factory .steps')
+strip.ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null}
+strip.ontouchend=e=>{
+ if(!touchStart||factory.classList.contains('cinema'))return
+ const end=e.changedTouches[0], dx=end.clientX-touchStart.clientX
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-touchStart.clientY))
+  chooseStep((activeStep-Math.sign(dx)+slides.length)%slides.length)
+}
