@@ -1,0 +1,66 @@
+/* Общая обложка внутренних страниц */
+@media screen{
+ .inside .page-cover{
+  --cover-height:380px;
+  --fade:linear-gradient(90deg,#032844 34%,#032844ea 42%,#03284400 72%);
+  position:relative;isolation:isolate;display:flex;align-items:center;
+  min-height:var(--cover-height);padding:24px 0;margin:0;
+  background:#032844;color:white
+ }
+ .page-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fade);pointer-events:none}
+ .inside main .page-cover>img,.model .page-cover .visual.product{
+  position:absolute;inset:0 0 0 auto;width:66%;height:100%;min-height:0;
+  max-height:none;object-fit:cover;object-position:72% center;z-index:-2;margin:0;border-radius:0
+ }
+ .inside main .page-cover>img[src*="sea-header"]{object-position:right 28%}
+ .inside main .page-cover>img[src*="about-2"]{object-position:78% 32%}
+ .inside .page-cover .model-heading{width:min(89%,1320px);margin:auto;align-self:center}
+ .inside main .page-cover.equipment h1{max-width:54%}
+ .inside .page-cover .label{color:#c6ebff;font-size:13px;letter-spacing:.11em}
+ .inside main .page-cover h1{max-width:57%;margin:16px 0 0;font-size:clamp(34px,4.2vw,64px);line-height:1.09}
+ .inside main .medium-title h1{font-size:clamp(30px,3.35vw,50px)}
+ .inside main .long-title h1{font-size:clamp(26px,2.7vw,41px);max-width:60%}
+ .inside .page-cover.equipment{background:linear-gradient(90deg,#032844 0 54%,#edf6fb 70%,#fff)}
+ .inside .page-cover.equipment:after{display:none}
+ .inside main .equipment>img,.model .page-cover .visual.product{width:37%;right:1%;object-fit:contain;mix-blend-mode:multiply;background:none}
+ .inside main .equipment>img{padding:18px}
+ .model .page-cover .visual.product>img{width:100%;height:85%;top:3%;mix-blend-mode:normal}
+ .page-cover .visual span{left:50%;transform:translateX(-50%);white-space:nowrap}
+ .inside .model{display:block;margin:0}
+ .order-area .config{display:grid;grid-template-columns:1fr 1fr;gap:22px 6%;padding:36px 0 48px;align-items:center}
+ .order-area .config fieldset,.inside main .order-area .hint{margin:0;min-width:0}
+ .order-area .config fieldset{grid-area:1/2}
+ .order-area .limits{grid-area:2/2}
+ .order-area .config .actions{grid-area:3/1/4/-1}
+ .cover-note{display:flex;align-items:center;gap:7%;padding:36px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.4vw,21px)}
+ .inside main .cover-note p{margin:0;max-width:90ch;text-wrap:pretty}
+ .cover-note a{flex:none}
+ .product-info{margin:36px 0 56px;max-width:85ch}
+ .product-info p{color:var(--muted)}
+ .listing .wrap>.grid:first-child{margin-top:0}
+ @media(max-width:900px){
+  .inside main .page-cover h1{max-width:61%}
+  .order-area .config{display:flex;flex-direction:column;align-items:stretch}
+ }
+ @media(max-width:760px){
+  .inside .page-cover{--cover-height:300px;--fade:linear-gradient(0deg,#032844 0 22%,#03284400 79%);align-items:end;padding:20px 0}
+  .inside main .page-cover>img{width:100%;height:80%}
+  .inside .page-cover .model-heading,.page-cover .wrap{width:90%;margin:0 auto;align-self:flex-end}
+  .inside .page-cover .label{font-size:11px;letter-spacing:.06em}
+  .inside main .page-cover.equipment h1,.inside main .page-cover h1{max-width:100%;font-size:clamp(26px,7vw,36px);margin-top:8px}
+  .inside main .medium-title h1{font-size:clamp(23px,6.1vw,30px)}
+  .inside main .long-title h1{font-size:clamp(19px,5vw,25px)}
+  .inside .page-cover.equipment{background:linear-gradient(0deg,#032844 29%,#edf6fb 49%,#fff)}
+  .inside main .equipment>img,.model .page-cover .visual.product{height:56%;right:0;width:100%;padding:4px}
+  .model .page-cover .visual.product>img{height:95%;top:2%}
+  .page-cover .visual span{left:10px;transform:none;font-size:10px;top:8px}
+  .page-cover .visual button{right:12px;bottom:10px}
+  .cover-note{align-items:start;flex-direction:column;gap:20px;padding:24px 0}
+  .order-area .config{padding:24px 0 32px}
+ }
+}
+@media print{
+ .page-cover>img{max-height:240px;object-fit:contain}
+ .model .page-cover,.model .order-area{display:contents}
+ .page-cover.product{margin:0}
+}

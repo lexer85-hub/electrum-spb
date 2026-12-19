@@ -1,5 +1,3 @@
-.contacts-cover{padding:clamp(70px,8vw,140px) 0;color:white;background:linear-gradient(90deg,#032844 36%,#032844c9 47%,#03284408 65%),url(../assets/electrum-facade.webp) right 48% / 64% auto no-repeat #032844}
-.contacts-cover .label{color:#c6ebff;margin-bottom:16px}
 .channels{display:grid;grid-template-columns:repeat(3,1fr);padding-block:clamp(32px,3.8vw,56px);gap:20px}
 .channels a{border-left:2px solid var(--sky);padding-left:clamp(16px,2vw,30px);font:650 clamp(20px,2vw,30px)/1.3 Exo,sans-serif}
 .channels span{display:block;color:var(--muted);font:16px/1.5 Arial,sans-serif;margin-bottom:5px}
@@ -26,8 +24,6 @@
  .company-data [role=status]:empty{display:none}
 }
 @media(max-width:720px){
- .contacts-cover{background:linear-gradient(0deg,#032844 0%,#032844d9 22%,transparent 60%),url(../assets/electrum-facade.webp) center top/100% auto no-repeat #032844;padding:40vw 0 24px}
- .contacts-cover .label{margin-bottom:6px}
  .channels{grid-template-columns:1fr;gap:16px}
  .channels span{font-size:14px;margin-bottom:0}
  .company-data dl div{grid-template-columns:1fr;gap:2px;padding:10px 0}
