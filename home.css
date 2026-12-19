@@ -289,7 +289,7 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 .company-intro h2{margin:16px 0 22px;text-wrap:balance}
 .company-intro p{color:var(--muted);margin-bottom:18px;text-wrap:pretty}
 .company-intro .more{min-height:44px}
-.company-intro img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:68% center;border-radius:10px}
+.company-intro img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% center;border-radius:10px}
 @media(max-width:900px){
  .company-intro{grid-template-columns:1fr;gap:18px}
  .company-intro img{height:auto;min-height:0;aspect-ratio:1.55}
