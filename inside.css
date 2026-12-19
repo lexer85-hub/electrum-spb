@@ -90,3 +90,17 @@ iframe{width:100%;height:420px;border:none}
  .inside main h1{font-size:32px}
  .panels{padding-bottom:32px}
 }
+
+.selection-guide{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+ gap:clamp(28px,4vw,64px);
+ margin-top:clamp(32px,4vw,60px);
+ padding-top:clamp(26px,3vw,44px);
+ border-top:1px solid var(--line);
+}
+.selection-guide h2{text-wrap:balance}
+.inside main .selection-guide p:last-child{margin-bottom:0}
+@media(max-width:900px){
+ .selection-guide{grid-template-columns:1fr;gap:18px}
+}
