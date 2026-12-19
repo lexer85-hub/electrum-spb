@@ -14,3 +14,15 @@ for (const place of destinations) {
     routeLink.setAttribute('aria-label', 'Построить маршрут — ' + title)
   })
 }
+
+function selectDestination() {
+  const button = document.getElementById(location.hash.slice(1))
+  if (button && button.matches('.destinations button')) button.click()
+}
+window.addEventListener('hashchange', selectDestination)
+window.addEventListener('pageshow', selectDestination)
+document.querySelectorAll('.locations a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (location.hash === link.hash) selectDestination()
+  })
+})
