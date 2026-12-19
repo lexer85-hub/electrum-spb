@@ -35,18 +35,28 @@
     footerMail.replaceWith(group)
     group.append(footerMail, link.cloneNode(true))
     box.append(link.cloneNode(true))
-    const office = document.querySelector('.address a[href^="mailto:"]')
-    link.classList.add('max-consult')
-    link.innerHTML = '<span>Мы в MAX<small>Напишите нам — быстро поможем подобрать оборудование.</small></span>'
-    if (!maxProfile) link.innerHTML = '<span>Мы в MAX<small>Скоро здесь можно будет получить консультацию по подбору оборудования.</small></span>'
-    office?.closest('p')?.after(link)
+    const header = document.querySelector('header .contact')
+    const call = document.createElement('button')
+    call.type = 'button'
+    call.className = 'call-office'
+    call.setAttribute('aria-haspopup', 'dialog')
+    call.setAttribute('aria-label', 'Позвонить в Санкт-Петербург или Москву')
+    call.innerHTML = phone + header.querySelector('a[href^="tel:"]').textContent
+    call.onclick = () => showContact(true)
+    header.replaceChildren(call, link)
   }
   box.querySelector('.dismiss').onclick = () => box.close()
   box.onclick = e => { if (e.target === box) box.close() }
-  window.openLetter = (subject = 'Запрос на подбор оборудования') => {
-    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject)
+  function showContact(phonesOnly) {
+    box.querySelector('h2').textContent = phonesOnly ? 'Позвонить в офис' : 'Связаться с инженером'
+    email.hidden = phonesOnly
+    box.querySelector('.max-contact').hidden = phonesOnly
     box.showModal()
     box.scrollTop = 0
+  }
+  window.openLetter = (subject = 'Запрос на подбор оборудования') => {
+    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject)
+    showContact(false)
   }
   document.addEventListener('click', e => {
     const link = e.target.closest('a.btn[href^="mailto:baltic@termal.ru"]')
