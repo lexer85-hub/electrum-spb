@@ -60,20 +60,21 @@
     bar.className = 'mobile-contacts'
     bar.setAttribute('role', 'group')
     bar.setAttribute('aria-label', 'Быстрая связь')
-    const dial = call.cloneNode(true)
-    dial.replaceChildren(dial.querySelector('svg'), 'Позвонить')
-    const write = document.createElement('a')
-    write.className = 'btn'
-    write.href = maxProfile || 'mailto:' + recipient
-    if (maxProfile) {
-      write.target = '_blank'
-      write.rel = 'noopener noreferrer'
-      write.classList.add('via-max')
-    } else {
-      write.setAttribute('aria-haspopup', 'dialog')
-      write.append(email.querySelector('svg').cloneNode(true))
+    const dial = document.createElement('button')
+    const write = document.createElement('button')
+    for (const button of [dial, write]) {
+      button.type = 'button'
+      button.setAttribute('aria-haspopup', 'dialog')
     }
-    write.append('Написать')
+    dial.className = 'call-office'
+    dial.innerHTML = phone + 'Позвонить'
+    dial.onclick = () => openLetter(undefined, '', 'call')
+    write.className = 'btn'
+    write.append(email.querySelector('svg').cloneNode(true), 'Написать')
+    write.onclick = () => {
+      const title = document.querySelector('main h1')?.textContent.trim()
+      openLetter(title ? 'Вопрос по теме «'+title+'»' : undefined, '', 'write')
+    }
     bar.append(dial, write)
     document.body.append(bar)
   }
@@ -100,7 +101,9 @@
       }
     }
   })
-  window.openLetter = (subject = 'Запрос на подбор оборудования', body = '') => {
+  window.openLetter = (subject = 'Запрос на подбор оборудования', body = '', mode = 'all') => {
+    box.dataset.mode = mode
+    box.querySelector('#write-title').textContent = {call:'Позвонить', write:'Написать', all:'Связаться с инженером'}[mode]
     notice.textContent = ''
     fallback.hidden = true
     copyLetter.hidden = !body

@@ -75,15 +75,17 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
   padding:9px max(4%,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(4%,env(safe-area-inset-left));
   background:white;box-shadow:0 -3px 18px #06283f22
  }
- .mobile-contacts a,.mobile-contacts a.btn{
+ .mobile-contacts button,.mobile-contacts button.btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
   font:650 16px/1.2 Exo,Arial,sans-serif;min-height:46px;padding:8px 4px;border-radius:8px;
   background:var(--nav);color:white;text-decoration:none!important
  }
- .mobile-contacts a.btn{background:var(--wash);color:var(--nav);border:1px solid #bdd9ea}
- .mobile-contacts a:active{filter:brightness(.92)}
+ .mobile-contacts button.btn{background:var(--wash);color:var(--nav);border:1px solid #bdd9ea}
+ .mobile-contacts button:active{filter:brightness(.92)}
  .mobile-contacts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .mobile-contacts .via-max:before{content:"";width:20px;height:20px;background:url(assets/max.svg) center/contain no-repeat}
  body:has(.mobile-contacts) .to-top,body:has(.mobile-contacts) #cookie-banner{bottom:calc(var(--bar-height) + 12px)}
  body:has(.mobile-contacts) #cookie-banner{max-height:calc(100dvh - var(--bar-height) - 24px)}
 }
+
+.write-mail[data-mode="call"] :is(.by-email,.copy-tools,.max-contact),
+.write-mail[data-mode="write"] :is(a[href^="tel:"],.copy-tools){display:none}

@@ -37,3 +37,9 @@
 @media screen and (max-width:760px){
  .inside main .publications-cover>img{object-position:75% 20%;height:80%}
 }
+
+@media(max-width:970px){
+ .plate-0{background-image:url(assets/mobile/publications-0.webp)}
+ .plate-1{background-image:url(assets/mobile/publications-1.webp)}
+ .plate-2{background-image:url(assets/mobile/publications-2.webp)}
+}

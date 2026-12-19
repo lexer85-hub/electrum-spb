@@ -4,8 +4,8 @@
 <title>Контакты — офис в Санкт-Петербурге и склад в Мурино | Электрум</title>
 <link rel="canonical" href="https://electrum-spb.ru/contacts/"><link rel="icon" href="../assets/favicon.png">
 <link rel="preload" href="../assets/exo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../home.css?v=12"><link rel="stylesheet" href="../inside.css?v=12"><script defer src="../inside.js?v=9"></script>
-<link rel="stylesheet" href="../mail.css?v=21"><script defer src="../mail.js?v=20"></script>
+<link rel="stylesheet" href="../home.css?v=27"><link rel="stylesheet" href="../inside.css?v=12"><script defer src="../inside.js?v=9"></script>
+<link rel="stylesheet" href="../mail.css?v=22"><script defer src="../mail.js?v=21"></script>
 <link rel="stylesheet" href="../motion.css?v=12"><script defer src="../motion.js?v=12"></script>
 <link rel="stylesheet" href="../consent.css?v=2"><script defer src="../consent.js?v=2"></script>
 <meta name="description" content="Офис «Электрума» в БЦ «Атолл», ул. Учительская, 23, офис 346. Производство и склад в Мурино на ул. Лесной, 3, корп. 2. Телефоны и маршруты.">
@@ -18,11 +18,11 @@
 <meta property="og:site_name" content="Электрум">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","url":"https://electrum-spb.ru/contacts/","name":"Контакты — офис в Санкт-Петербурге и склад в Мурино","description":"Офис «Электрума» в БЦ «Атолл», ул. Учительская, 23, офис 346. Производство и склад в Мурино на ул. Лесной, 3, корп. 2. Телефоны и маршруты.","inLanguage":"ru","publisher":{"@id":"https://electrum-spb.ru/#organization"},"image":"https://electrum-spb.ru/assets/electrum-facade.webp"},{"@type":"Organization","@id":"https://electrum-spb.ru/#organization","name":"Электрум","legalName":"ООО «Электрум»","taxID":"7813337074","url":"https://electrum-spb.ru/","logo":"https://electrum-spb.ru/assets/logo-svg.svg","telephone":["+78125660297","+74951081168"],"email":"baltic@termal.ru","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Санкт-Петербург","streetAddress":"ул. Учительская, д. 23, БЦ «Атолл», офис 346"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://electrum-spb.ru/"},{"@type":"ListItem","position":2,"name":"Адреса и телефоны","item":"https://electrum-spb.ru/contacts/"}]}]}</script>
 <link rel="stylesheet" href="contacts.css?v=5">
-<script defer src="../directions.js?v=2"></script>
+<script defer src="../directions.js?v=3"></script>
 <script defer src="contacts.js?v=1"></script>
 <link rel="stylesheet" href="../cover.css?v=2">
 <link rel="stylesheet" href="../navigation.css?v=1">
-<link rel="stylesheet" href="../footer.css?v=3">
+<link rel="stylesheet" href="../footer.css?v=4">
 </head><body class="inside">
 <header><div class="w row"><a href="../"><img class="logo" src="../assets/logo-svg.svg" alt="Электрум"></a>
 <nav id="nav"><a href="../">Главная</a><a href="../katalog/">Каталог</a><a href="../sfery-primenenija/">Отрасли</a><a href="../opyt-postavok/">Поставки</a><a href="../category/stati/">Публикации</a><a href="../about/">О компании</a><a href="../contacts/" aria-current="page">Контакты</a></nav>
@@ -30,7 +30,7 @@
 <button id="menu" aria-controls="nav" aria-label="Меню" aria-expanded="false">☰</button></div></header>
 <main>
 <div class="contacts-page">
-  <div class="page-cover"><div class="wrap"><div class="label">ООО «Электрум»</div><h1>Контакты</h1></div><img src="../assets/electrum-facade.webp" alt="" fetchpriority="high"></div>
+  <div class="page-cover"><div class="wrap"><div class="label">ООО «Электрум»</div><h1>Контакты</h1></div><img srcset="../assets/mobile/electrum-facade.webp 800w, ../assets/electrum-facade.webp 1652w" sizes="(max-width:970px) and (min-resolution:3dppx) 266px, (max-width:970px) 400px, 1652px" src="../assets/electrum-facade.webp" alt="" fetchpriority="high"></div>
 
   <div class="w channels">
     <a href="tel:+78125660297"><span>Санкт-Петербург</span>+7 812 566-02-97</a>
@@ -69,12 +69,16 @@
 <div class="actions"><a class="btn" href="https://yandex.ru/maps/?rtext=~60.031749%2C30.403728&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут</a><a class="btn route-secondary" href="mailto:baltic@termal.ru">Связаться с инженером</a></div>
 <noscript><a href="https://yandex.ru/maps/?rtext=~60.041234%2C30.473101&amp;rtt=auto">Маршрут до склада</a></noscript>
 </div>
-<iframe title="Офис Электрума в Санкт-Петербурге, Учительская улица, 23, БЦ «Атолл»" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=30.403728%2C60.031749&amp;z=17&amp;pt=30.403728%2C60.031749%2Cpm2blm" allowfullscreen></iframe>
+<div class="map-preview" hidden>
+<button type="button" aria-label="Показать офис на Яндекс Картах"><img loading="lazy" src="../assets/map-office.svg" alt=""><span>Открыть Яндекс Карты</span></button>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+</div>
+<iframe title="Офис Электрума в Санкт-Петербурге, Учительская улица, 23, БЦ «Атолл»" loading="lazy" data-src="https://yandex.ru/map-widget/v1/?ll=30.403728%2C60.031749&amp;z=17&amp;pt=30.403728%2C60.031749%2Cpm2blm" hidden allowfullscreen></iframe>
 </div></section>
 </div>
 <div class="page-ending">
 <section class="bottom pad"><div class="w row"><div><h2>Обсудить проект</h2><p>Расскажите о задаче или приложите техническое задание к письму.</p></div><a class="btn white" href="mailto:baltic@termal.ru">Связаться с инженером</a></div></section>
-<section class="w pad customers" aria-labelledby="clients"><h2 id="clients" class="clientsTitle">Наши заказчики</h2><div class="clients"><img alt="AV Group" class="av" loading="lazy" src="../assets/clients/av.svg"/><img alt="Кристалл" class="kristall" loading="lazy" src="../assets/clients/kristall.png"/><img alt="Газпром инвест" class="gazprom-invest" loading="lazy" src="../assets/clients/gazprom-invest.png"/><img alt="Татнефть" class="tatneft" loading="lazy" src="../assets/clients/tatneft.jpeg"/><img alt="Интео" class="inteo" loading="lazy" src="../assets/clients/inteo.webp"/><img alt="Эвобласт" class="evo" loading="lazy" src="../assets/clients/evo.svg"/><img alt="Уралмаш НГО Холдинг" class="uralmash" loading="lazy" src="../assets/clients/uralmash.jpeg"/><span class="bluebrand"><img alt="НИТИ" class="niti" loading="lazy" src="../assets/niti.webp"/></span><span class="bluebrand"><img alt="ОКБМ Африкантов" class="afrikantov" loading="lazy" src="../assets/afrikantov-1.webp"/></span><img alt="Фармасинтез" class="pharmasyntez" loading="lazy" src="../assets/clients/pharmasyntez.jpeg"/><img alt="ЗБКИТ" class="zbkit" loading="lazy" src="../assets/clients/zbkit.png"/><img alt="Евросибэнерго" class="eurosibenergo" loading="lazy" src="../assets/clients/eurosibenergo.png"/><img alt="Роснефть" class="rosneft" loading="lazy" src="../assets/clients/rosneft.png"/><img alt="Сургутнефтегаз" class="surgut" loading="lazy" src="../assets/clients/surgut.png"/></div></section>
+<section class="w pad customers" aria-labelledby="clients"><h2 id="clients" class="clientsTitle">Наши заказчики</h2><div class="clients"><img alt="AV Group" class="av" loading="lazy" src="../assets/clients/av.svg"/><img alt="Кристалл" class="kristall" loading="lazy" srcset="../assets/mobile/kristall.webp 380w, ../assets/clients/kristall.png 590w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 590px" src="../assets/clients/kristall.png"/><img alt="Газпром инвест" class="gazprom-invest" loading="lazy" srcset="../assets/mobile/gazprom-invest.webp 380w, ../assets/clients/gazprom-invest.png 638w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 638px" src="../assets/clients/gazprom-invest.png"/><img alt="Татнефть" class="tatneft" loading="lazy" src="../assets/clients/tatneft.jpeg"/><img alt="Интео" class="inteo" loading="lazy" srcset="../assets/mobile/inteo.webp 380w, ../assets/clients/inteo.webp 2551w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 2551px" src="../assets/clients/inteo.webp"/><img alt="Эвобласт" class="evo" loading="lazy" src="../assets/clients/evo.svg"/><img alt="Уралмаш НГО Холдинг" class="uralmash" loading="lazy" srcset="../assets/mobile/uralmash.webp 380w, ../assets/clients/uralmash.jpeg 600w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 600px" src="../assets/clients/uralmash.jpeg"/><span class="bluebrand"><img alt="НИТИ" class="niti" loading="lazy" src="../assets/niti.webp"/></span><span class="bluebrand"><img alt="ОКБМ Африкантов" class="afrikantov" loading="lazy" src="../assets/afrikantov-1.webp"/></span><img alt="Фармасинтез" class="pharmasyntez" loading="lazy" srcset="../assets/mobile/pharmasyntez.webp 380w, ../assets/clients/pharmasyntez.jpeg 1134w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 1134px" src="../assets/clients/pharmasyntez.jpeg"/><img alt="ЗБКИТ" class="zbkit" loading="lazy" src="../assets/clients/zbkit.png"/><img alt="Евросибэнерго" class="eurosibenergo" loading="lazy" srcset="../assets/mobile/eurosibenergo.webp 380w, ../assets/clients/eurosibenergo.png 1408w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 1408px" src="../assets/clients/eurosibenergo.png"/><img alt="Роснефть" class="rosneft" loading="lazy" srcset="../assets/mobile/rosneft.webp 380w, ../assets/clients/rosneft.png 1000w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 1000px" src="../assets/clients/rosneft.png"/><img alt="Сургутнефтегаз" class="surgut" loading="lazy" srcset="../assets/mobile/surgut.webp 380w, ../assets/clients/surgut.png 1200w" sizes="(max-width:970px) and (min-resolution:3dppx) 126px, (max-width:970px) 190px, 1200px" src="../assets/clients/surgut.png"/></div></section>
 </div>
 </main>
 <footer class="site-footer">

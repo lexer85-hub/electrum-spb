@@ -7,6 +7,9 @@ const data=[
 ['Пищевая отрасль','food','Москва · 2019','Две установки для BIMBO','На предприятии группы BIMBO установлены два парогенератора «Гейзер 945 АЗП» на базе 12 котлов ТЭП60 каждый.','pishhevaja-promyshlennost'],
 ['Производство ЭВВ','plant','Промышленное оборудование','Пар и горячая вода','«Электрум» поставляет предприятиям отрасли парогенерирующее и водонагревательное оборудование.','proizvodstvo-promyshlennyh-evv']]
 const photos={sea:'assets/sea-header5-scaled.webp',oil:'assets/oil-headers2-scaled.webp',atom:'assets/oil-header-1-scaled.webp',med:'assets/med-header-scaled.webp',food:'assets/food-headers-scaled.webp',plant:'assets/plant-daylight.webp'}
+if(matchMedia('(max-width:970px)').matches){
+ for(const key of ['sea','oil','atom','med','food']) photos[key]=photos[key].replace('assets/','assets/mobile/')
+}
 const sectorIcons=[
  '<path d="M3 13l9-4 9 4-3 5M6 18l-3-5m4-2V6h10v5M12 6V3m0 6v8M2 20q2 2 5 0t5 0 5 0 5 0"/>',
  '<path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM8.5 14a4 4 0 0 0 3 3.5"/>',
