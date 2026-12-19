@@ -284,3 +284,4 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
  .factory.interactive article:not([hidden]){animation:chapter-in .42s ease-out}
  @keyframes chapter-in{from{opacity:0;transform:translateY(8px)}}
 }
+.factory h2{text-wrap:balance}
