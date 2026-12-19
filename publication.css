@@ -39,3 +39,19 @@
  .lab-reference summary{font-size:18px}
  .lab-intro .actions{flex-direction:column;align-items:stretch;text-align:center;gap:18px}
 }
+
+.story .lab-intro figure img{height:clamp(260px,25vw,370px);display:block}
+.story .lab-intro figure.product-shot img{object-fit:contain;background:var(--wash);padding:14px}
+.story .product-shot a{background:var(--wash);border-radius:10px}
+.story .product-shot img{mix-blend-mode:multiply}
+.story .lab-reference details p{padding:0;margin:0 0 16px}
+.story .lab-reference details{padding-right:0;overflow-wrap:anywhere}
+.story details[open]{padding-bottom:20px}
+.story details :is(ul,ol){padding-left:24px;color:var(--muted);margin:14px 0 0}
+.story details li+li{margin-top:8px}
+.story details li::marker{color:var(--nav);font-weight:bold}
+.story .lab-reference nav{display:grid;gap:12px}
+.story .lab-reference nav a{width:fit-content}
+.story .suggestions{border-top:1px solid var(--line)}
+.story .related{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.story .related{grid-template-columns:1fr}.story .lab-intro figure img{height:auto;max-height:300px}}
