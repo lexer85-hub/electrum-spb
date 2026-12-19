@@ -39,7 +39,13 @@
     const group = document.createElement('div')
     group.className = 'contact-channels'
     footerMail.replaceWith(group)
-    group.append(footerMail, link.cloneNode(true))
+    const footerMax = link.cloneNode(true)
+    const label = document.createElement('span')
+    label.textContent = 'Мессенджер'
+    const status = footerMax.querySelector('.max-soon')
+    if (status) label.append(status)
+    footerMax.prepend(label)
+    group.append(footerMail, footerMax)
     box.append(link.cloneNode(true))
     const header = document.querySelector('header .contact')
     const call = header.querySelector('a[href^="tel:"]')
