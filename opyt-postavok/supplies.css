@@ -1,4 +1,4 @@
-.supply-cover{background:linear-gradient(90deg,#032844fa,#032844d9 35%,#03284436 84%),url(../assets/6.41_3.webp) center 52%/cover;color:white;padding:clamp(54px,5.4vw,86px) 0}
+.supply-cover{background:linear-gradient(90deg,#032844 38%,rgba(3,40,68,.76) 51%,rgba(3,40,68,.08) 78%),url(../assets/na-krane-1.webp) right 53% / 62% auto no-repeat #032844;color:white;padding:clamp(54px,5.4vw,86px) 0}
 .supply-cover .label{color:#c6ebff}
 .supply-cover h1{margin:18px 0}
 .supply-cover p{max-width:49%;font-size:clamp(18px,1.42vw,23px);line-height:1.5;text-wrap:pretty;color:#e3eff7}
@@ -33,7 +33,8 @@
 .supply-more :is(.map,iframe){margin:0}
 .supply-more a{font-family:Exo,Arial,sans-serif}
 @media(max-width:900px){
- .supply-cover p{max-width:68%}
+ .supply-cover{background-size:100% 100%,76% auto}
+ .supply-cover p{max-width:60%}
  .supply-cards{grid-template-columns:1fr}
  .supply-cards a{display:grid;grid-template-columns:40% 1fr;min-height:18vw;align-items:center;position:relative}
  .inside .supply-cards img{height:100%;position:absolute;width:40%;left:0}
@@ -41,7 +42,7 @@
  .supply-cards time{bottom:12px;left:12px}
 }
 @media(max-width:600px){
- .supply-cover{background-position:66% center;background-image:linear-gradient(90deg,#032844f5,#032844a8),url(../assets/6.41_3.webp)}
+ .supply-cover{padding:49vw 0 34px;background:linear-gradient(transparent 30vw,#032844 60vw),url(../assets/na-krane-1.webp) center top/100% auto no-repeat #032844}
  .supply-cover p,.archive-head input{max-width:100%;width:100%}
  .supply-cards a{display:block}
  .inside .supply-cards img{position:static;width:100%;height:auto;aspect-ratio:2.1}
