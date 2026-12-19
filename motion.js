@@ -69,6 +69,7 @@
  }).observe(container)
 
  const cards=[...document.querySelectorAll('.cases>a')]
+ if(!cards.length)return
  const view=document.createElement('dialog')
  view.className='viewer project-view'
  view.setAttribute('aria-labelledby','project-name')

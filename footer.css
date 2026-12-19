@@ -44,3 +44,14 @@ footer.site-footer{
   .site-footer a[href^="tel:"]{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:18px}
   .site-footer a[href^="tel:"] span{margin:0}
 }
+
+/* Project enquiry and customer logos before the contact footer */
+.page-ending{background:white;line-height:1.53}
+.page-ending .client-heading{margin-top:0}
+.page-ending .bottom .btn{flex:none}
+.inside main .page-ending .clients img{height:74px}
+main .page-ending h2{font-size:clamp(28px,2.7vw,41px);line-height:1.14}
+@media(max-width:700px){
+ .inside main .page-ending .clients img{height:66px}
+ .page-ending .bottom .btn{max-width:100%;height:auto}
+}
