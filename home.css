@@ -48,13 +48,14 @@ input,select{display:block;width:100%;margin-top:8px;padding:0 12px;border:1px s
 .more{color:var(--nav);font:650 17px Exo;display:inline-flex;gap:12px;align-items:center}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .info p,.result p{color:var(--muted)}
-.hero{position:relative;isolation:isolate;color:white;background:#062238;overflow:hidden}
 .hero>img,.hero:after,.bottom:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.hero:after{content:"";background:linear-gradient(90deg,#031e33f5 0%,#062238c9 37%,#06223837 80%),linear-gradient(transparent 65%,#001d3266)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,#edf7fc,#e0f0f9);color:var(--ink)}
+.hero:after{content:"";background:linear-gradient(90deg,#edf7fc 36%,transparent 77%),linear-gradient(90deg,#006dab0d 1px,transparent 1px) 0 0/54px 54px,linear-gradient(#006dab0d 1px,transparent 1px) 0 0/54px 54px;z-index:-3}
+main .hero>img{object-fit:contain;object-position:center;left:auto;right:max(4%,calc(50% - 660px));width:min(39%,565px);height:88%;top:6%;mix-blend-mode:multiply;animation:none}
+.hero .label,.hero .lead,.hero .play,.hero .play i{color:var(--nav);border-color:var(--nav)}
+.hero .lead{max-width:min(42ch,52%)}
+.hero h1{font-size:clamp(36px,4.7vw,76px)}
 .hero .copy{padding:clamp(66px,7vw,114px) 0}
-.hero .lead{color:white;max-width:46ch}
-.hero h1{font-size:clamp(48px,5.45vw,86px)}
-.hero .label{color:#dff5ff}
 .play{color:white;display:flex;align-items:center;gap:12px;font:600 17px Exo;padding:4px 12px}
 .play i{font:16px Arial;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid white}
 .features{border-bottom:1px solid var(--line);padding:36px 0;align-items:stretch}
@@ -121,20 +122,18 @@ dialog .btn{font-size:16px;padding:12px 16px}
  .products{grid-template-columns:1fr 1fr}
  .panel,.intro,.info .w{grid-template-columns:1fr}
  .copy,.hero .copy{padding:42px 0}
- h1,.hero h1,.intro h1{font-size:clamp(32px,7.9vw,54px)}
+ h1,.intro h1{font-size:clamp(32px,7.9vw,54px)}
  .intro{gap:18px;margin-bottom:24px}.intro p,.lead{font-size:17px}
  .case-photo{height:clamp(180px,30vw,285px)}
  .features{flex-wrap:wrap;gap:22px}.features div{flex-basis:43%;padding-left:12px}
  .info .w{gap:26px}.info img{height:240px}.pad,.industry{padding:42px 0}
  .bottom .row,.heading{align-items:start;flex-direction:column;gap:18px}
- .hero:after{background:linear-gradient(90deg,#031e33ee,#06223888)}
 }
 @media(max-width:560px){
  .pick .w,.products{grid-template-columns:1fr}.pick .w{gap:16px}
  .label{font-size:11px;gap:8px;letter-spacing:.07em}.label:before{width:22px}
  .copy h1{margin-top:16px}.lead{margin:16px 0 22px}
  .btn{font-size:16px}.actions{gap:10px}
- .hero .copy{padding:60px 0}.hero>img{object-position:68% center}
  .features small{font-size:14px}.features div{flex-basis:100%}
  .case-copy{padding:20px}.case .label{font-size:11px;letter-spacing:.08em}.case-copy p{font-size:16px}
  dialog{padding:25px 20px}dialog h2{font-size:25px}
@@ -192,7 +191,6 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
  .cases{grid-template-columns:1fr;gap:34px}
  .play{padding-left:0}
  .contact a+a{font-size:13px}
- .hero h1{font-size:clamp(28px,8.5vw,46px)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .factory{background:#041e31 url(assets/main-video-preview.webp) center/cover}
@@ -280,3 +278,17 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 @media(max-width:970px){.tour-story{min-height:292px}}
 @media(max-width:365px){.tour-story{min-height:348px}}
 .tour-zoom:has(>img[src$="/render-assembly-panel.webp"]):after{top:16px;bottom:auto}
+@media(max-width:900px){
+ .hero{display:flex;flex-direction:column}
+ .hero .copy{padding:34px 0 16px}
+ .hero h1{font-size:clamp(26px,8.2vw,50px)}
+ .hero .lead{max-width:52ch}
+ main .hero>img{order:2;position:static;width:100%;height:clamp(220px,64vw,320px);margin:0 auto 26px}
+}
+@media(max-width:520px){
+ .hero .actions{gap:12px}
+ .hero .actions .btn,.hero .play{font-size:clamp(13px,3.8vw,16px)}
+ .hero .actions .btn{padding:14px 10px}
+ .hero .play{padding:0;gap:6px}
+ .hero .play i{width:32px;height:32px;font-size:13px}
+}
