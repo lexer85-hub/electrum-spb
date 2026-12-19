@@ -42,3 +42,9 @@
 .company summary::-webkit-details-marker{display:none}
 .company summary:before{content:"+";display:inline-block;width:1.4em;color:var(--nav)}
 .company details[open] summary:before{content:"−"}
+
+.company-intro{scroll-margin-top:94px;border-bottom:1px solid var(--line)}
+.inside main .company-intro .company-photo img{object-position:center}
+@media(max-width:760px){
+ .company-intro .company-photo{order:-1}
+}
