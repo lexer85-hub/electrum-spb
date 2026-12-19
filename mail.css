@@ -56,22 +56,34 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
  header .quick-contact{gap:8px}
  .quick-contact a.max-contact{padding:0 10px}
 }
-@media(max-width:540px){
- header .row{gap:8px}
- header .logo,header.compact .logo{width:clamp(78px,24vw,106px)}
- .quick-contact a.call-office{font-size:14px;gap:6px;padding:0 10px}
- .quick-contact a.max-contact{padding:0 8px;font-size:14px}
- .quick-contact a.max-contact:before{width:66px;height:21px}
-}
-@media(max-width:380px){
- .quick-contact .call-office b{display:none}
- .quick-contact a.call-office{width:44px;padding:0}
- .quick-contact .call-office svg{width:21px;height:21px}
-}
-
 .write-mail .copy-tools{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 12px}
 .copy-tools button{font:600 15px/1.3 Exo,Arial,sans-serif;color:var(--nav);padding:8px 0}
 .copy-tools button:hover{text-decoration:underline;text-underline-offset:4px}
 .copy-tools small{width:100%;color:var(--muted)}
 .copy-tools small:empty{display:none}
 .copy-tools textarea{width:100%;height:90px;font:16px/1.4 Arial,sans-serif}
+
+.mobile-contacts{display:none}
+@media screen and (max-width:970px){
+ html:has(.mobile-contacts){--bar-height:calc(64px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--bar-height) + 10px)}
+ body:has(.mobile-contacts){padding-bottom:var(--bar-height)}
+ header .contact.quick-contact{display:none}
+ header #menu{margin-left:auto;width:44px;height:44px}
+ body header:has(nav.open){max-height:calc(100dvh - var(--bar-height))}
+ .mobile-contacts{
+  position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:9px max(4%,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(4%,env(safe-area-inset-left));
+  background:white;box-shadow:0 -3px 18px #06283f22
+ }
+ .mobile-contacts a,.mobile-contacts a.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font:650 16px/1.2 Exo,Arial,sans-serif;min-height:46px;padding:8px 4px;border-radius:8px;
+  background:var(--nav);color:white;text-decoration:none!important
+ }
+ .mobile-contacts a.btn{background:var(--wash);color:var(--nav);border:1px solid #bdd9ea}
+ .mobile-contacts a:active{filter:brightness(.92)}
+ .mobile-contacts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mobile-contacts .via-max:before{content:"";width:20px;height:20px;background:url(assets/max.svg) center/contain no-repeat}
+ body:has(.mobile-contacts) .to-top,body:has(.mobile-contacts) #cookie-banner{bottom:calc(var(--bar-height) + 12px)}
+ body:has(.mobile-contacts) #cookie-banner{max-height:calc(100dvh - var(--bar-height) - 24px)}
+}

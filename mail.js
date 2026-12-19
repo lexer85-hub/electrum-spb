@@ -56,6 +56,26 @@
     link.firstChild.replaceWith(Object.assign(document.createElement('span'), {textContent:'MAX'}))
     header.classList.add('quick-contact')
     header.replaceChildren(call, link)
+    const bar = document.createElement('div')
+    bar.className = 'mobile-contacts'
+    bar.setAttribute('role', 'group')
+    bar.setAttribute('aria-label', 'Быстрая связь')
+    const dial = call.cloneNode(true)
+    dial.replaceChildren(dial.querySelector('svg'), 'Позвонить')
+    const write = document.createElement('a')
+    write.className = 'btn'
+    write.href = maxProfile || 'mailto:' + recipient
+    if (maxProfile) {
+      write.target = '_blank'
+      write.rel = 'noopener noreferrer'
+      write.classList.add('via-max')
+    } else {
+      write.setAttribute('aria-haspopup', 'dialog')
+      write.append(email.querySelector('svg').cloneNode(true))
+    }
+    write.append('Написать')
+    bar.append(dial, write)
+    document.body.append(bar)
   }
   box.querySelector('.dismiss').onclick = () => box.close()
   box.onclick = e => { if (e.target === box) box.close() }
