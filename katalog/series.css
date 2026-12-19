@@ -1,0 +1,8 @@
+.series-links{margin-top:22px}
+.series-links h2{font:650 19px/1.3 Exo,Arial;margin-bottom:10px}
+.series-links div{display:flex;flex-wrap:wrap;gap:8px}
+.inside .series-links a:not(.btn){background:var(--wash);padding:11px 15px;border-radius:6px;line-height:1.35;font-family:Exo,Arial}
+.inside .series-links a:is(:hover,:focus-visible){background:var(--nav);color:white}
+.inside .scroll th a:not(.btn){color:white}
+.inside .scroll th a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:550px){.series-links div{display:grid;grid-template-columns:repeat(2,1fr)}.inside .series-links a:not(.btn){text-align:center;padding:12px 3px;font-size:15px}}
