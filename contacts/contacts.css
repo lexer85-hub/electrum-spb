@@ -8,7 +8,7 @@
 .contacts-page .route-secondary{background:transparent;color:var(--nav);border-color:var(--nav)}
 .contacts-page .route-secondary:hover{background:white}
 .company-data{display:grid;grid-template-columns:1fr 2fr;gap:5%}
-#requisites{scroll-margin-top:94px}
+#requisites{scroll-margin-top:94px;border-top:1px solid var(--line);padding-top:clamp(32px,3.8vw,56px)}
 .detail-actions{display:grid;gap:12px;width:min(100%,285px);margin-top:24px;text-align:center}
 .company-data .detail-actions .btn{width:100%;padding:14px 10px;gap:8px;min-height:54px}
 .detail-actions span{font-size:14px;color:var(--muted);margin-top:-4px}
