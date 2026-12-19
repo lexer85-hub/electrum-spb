@@ -36,10 +36,11 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
 .quick-contact .call-office b{display:none}
 .quick-contact a.max-contact{border:1px solid #d5e4f2;background:#f3f8fc;padding:0 15px;font:650 16px/1.1 Exo,Arial,sans-serif}
 .quick-contact a.max-contact[href]:hover{background:#e2f0fc}
-.quick-contact a.max-contact:before{width:24px;height:24px}
-.quick-contact a.max-contact[aria-disabled]{display:grid;grid-template-columns:auto auto;gap:0 8px;align-content:center;justify-items:start}
-.quick-contact a[aria-disabled]:before{grid-row:span 2}
+.quick-contact a.max-contact:before{width:76px;height:24px;background-image:url(assets/max-full-colored-d.png)}
+.quick-contact a.max-contact span{display:none}
+.quick-contact a.max-contact[aria-disabled]{flex-direction:column;gap:1px}
 .quick-contact .max-soon{font-size:11px;line-height:1.15;background:none;padding:0}
+.site-footer a.max-contact:before{background-image:url(assets/max-white.png)}
 @media(min-width:971px) and (max-width:1250px){
  header nav{font-size:15px;gap:clamp(10px,1.15vw,14px);white-space:nowrap}
  header .quick-contact{gap:12px}
@@ -60,8 +61,7 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
  header .logo,header.compact .logo{width:clamp(78px,24vw,106px)}
  .quick-contact a.call-office{font-size:14px;gap:6px;padding:0 10px}
  .quick-contact a.max-contact{padding:0 8px;font-size:14px}
- .quick-contact a.max-contact[aria-disabled]{gap:0 5px}
- .quick-contact a.max-contact:before{width:21px;height:21px}
+ .quick-contact a.max-contact:before{width:66px;height:21px}
 }
 @media(max-width:380px){
  .quick-contact .call-office b{display:none}

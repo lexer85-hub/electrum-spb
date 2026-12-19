@@ -48,3 +48,7 @@
 @media(max-width:760px){
  .company-intro .company-photo{order:-1}
 }
+
+.inside .cover-note.company-overview{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:start;font-size:clamp(17px,1.25vw,19px)}
+.inside main .cover-note.company-overview p+p{margin-top:1em}
+@media(max-width:900px){.inside .cover-note.company-overview{grid-template-columns:1fr;gap:1em}}
