@@ -1,5 +1,5 @@
 const topicBar = document.querySelector('.filters')
-const publications = [...document.querySelectorAll('.publications a')]
+const publications = [...document.querySelectorAll('[data-group]')]
 const topics = [...topicBar.querySelectorAll('button')]
 function showTopic(id) {
   let total = 0
