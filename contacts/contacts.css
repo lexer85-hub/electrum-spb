@@ -8,7 +8,15 @@
 .contacts-page .route-secondary{background:transparent;color:var(--nav);border-color:var(--nav)}
 .contacts-page .route-secondary:hover{background:white}
 .company-data{display:grid;grid-template-columns:1fr 2fr;gap:5%}
-.company-data button{margin-top:24px}
+#requisites{scroll-margin-top:94px}
+.detail-actions{display:grid;gap:12px;width:min(100%,285px);margin-top:24px;text-align:center}
+.company-data .detail-actions .btn{width:100%;padding:14px 10px;gap:8px;min-height:54px}
+.detail-actions span{font-size:14px;color:var(--muted);margin-top:-4px}
+.site-footer #privacy{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid #31516a;padding-top:18px;font:14px/1.4 Arial,sans-serif;color:#afd1e4}
+.site-footer #privacy :is(a,button){font:inherit;color:inherit;background:none;border:0}
+.site-footer #privacy :is(a,button):hover{color:white}
+@media(max-width:970px){.detail-actions{margin-top:0}}
+@media(max-width:620px){#requisites>div{flex-direction:column;align-items:flex-start}.company-data .detail-actions{width:100%}}
 .company-data button[hidden]{display:none}
 .company-data [role=status]{color:var(--muted);margin-top:10px;font-size:15px}
 .company-data dl,.company-data dd{margin:0}
