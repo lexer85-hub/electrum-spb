@@ -1,14 +1,8 @@
 (() => {
   const key = 'electrum-analytics-v1'
   const lifetime = 180 * 86400000
-  const links = document.querySelector('footer .links')
-  const policy = links.querySelector('a[href$="assets/pd.pdf"]')
-  const settings = document.createElement('button')
-  settings.type = 'button'
-  settings.className = 'cookie-settings'
-  settings.textContent = 'Настройки cookies'
-  settings.setAttribute('aria-controls', 'cookie-banner')
-  links.append(settings)
+  const policy = new URL('assets/pd.pdf', document.currentScript.src)
+  const settings = document.querySelector('#privacy .cookie-settings')
 
   const banner = document.createElement('div')
   banner.id = 'cookie-banner'
@@ -40,7 +34,7 @@
 
   function apply(allowed) {
     banner.hidden = allowed !== null
-    settings.setAttribute('aria-expanded', String(!banner.hidden))
+    settings?.setAttribute('aria-expanded', String(!banner.hidden))
     // Future Metrika integration must start only on explicit opt-in.
     window.dispatchEvent(new CustomEvent('electrum:analytics', {detail: {allowed: allowed === true}}))
   }
@@ -50,16 +44,17 @@
       localStorage.setItem(key, JSON.stringify({allowed, until: Date.now() + lifetime}))
     } catch {} // Keep the choice for this page when storage is disabled.
     apply(allowed)
-    if (editing) settings.focus({preventScroll:true})
+    if (editing) settings?.focus({preventScroll:true})
     editing = false
   }
 
-  settings.onclick = () => {
+  if (settings) settings.hidden = false
+  settings?.addEventListener('click', () => {
     editing = true
     banner.hidden = false
-    settings.setAttribute('aria-expanded', 'true')
+    settings?.setAttribute('aria-expanded', 'true')
     reject.focus({preventScroll:true})
-  }
+  })
   accept.onclick = () => choose(true)
   reject.onclick = () => choose(false)
   window.addEventListener('storage', e => {

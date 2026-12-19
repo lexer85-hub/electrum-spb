@@ -40,3 +40,6 @@
   .cookie-actions {margin-top:14px;flex-wrap:wrap}
   .cookie-actions button {flex:1;padding:9px 6px;font-size:15px}
 }
+
+#privacy{display:grid;justify-items:start;gap:12px;margin-top:24px;font-size:15px;line-height:1.45}
+#privacy .cookie-settings{margin:0;padding:0;text-align:left;font:inherit}
