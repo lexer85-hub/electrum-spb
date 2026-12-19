@@ -1,7 +1,7 @@
 /* Общая обложка внутренних страниц */
 @media screen{
  .inside .page-cover{
-  --cover-height:380px;
+  --cover-height:320px;
   --fade:linear-gradient(90deg,#032844 34%,#032844ea 42%,#03284400 72%);
   position:relative;isolation:isolate;display:flex;align-items:center;
   min-height:var(--cover-height);padding:24px 0;margin:0;
@@ -43,7 +43,7 @@
   .order-area .config{display:flex;flex-direction:column;align-items:stretch}
  }
  @media(max-width:760px){
-  .inside .page-cover{--cover-height:300px;--fade:linear-gradient(0deg,#032844 0 22%,#03284400 79%);align-items:end;padding:20px 0}
+  .inside .page-cover{--cover-height:260px;--fade:linear-gradient(0deg,#032844 0 22%,#03284400 79%);align-items:end;padding:20px 0}
   .inside main .page-cover>img{width:100%;height:80%}
   .inside .page-cover .model-heading,.page-cover .wrap{width:90%;margin:0 auto;align-self:flex-end}
   .inside .page-cover .label{font-size:11px;letter-spacing:.06em}
@@ -52,6 +52,9 @@
   .inside main .long-title h1{font-size:clamp(19px,5vw,25px)}
   .inside .page-cover.equipment{background:linear-gradient(0deg,#032844 29%,#edf6fb 49%,#fff)}
   .inside main .equipment>img,.model .page-cover .visual.product{height:56%;right:0;width:100%;padding:4px}
+  .inside main .equipment:is(.long-title,.medium-title)>img{height:48%}
+  .inside .page-cover.equipment:is(.long-title,.medium-title){background:linear-gradient(0deg,#032844 44%,#edf6fb 54%,#fff)}
+  .inside main .equipment.long-title h1{font-size:clamp(18px,4.7vw,24px)}
   .model .page-cover .visual.product>img{height:95%;top:2%}
   .page-cover .visual span{left:10px;transform:none;font-size:10px;top:8px}
   .page-cover .visual button{right:12px;bottom:10px}
