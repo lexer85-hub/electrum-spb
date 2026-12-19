@@ -1,3 +1,39 @@
+// Recover from transient image failures without changing the original zoom URL.
+;(() => {
+ const attempted = new WeakSet()
+ function recover(img) {
+   if (!(img instanceof HTMLImageElement) || !img.getAttribute('src') || attempted.has(img)) return
+   attempted.add(img)
+   const source = img.currentSrc || img.src
+   function retry() {
+     if (!img.isConnected || img.naturalWidth) return
+     if (!navigator.onLine) {
+       addEventListener('online', retry, {once:true})
+       return
+     }
+     const url = new URL(source)
+     url.searchParams.set('retry', '1')
+     img.addEventListener('error', () => img.removeAttribute('srcset'), {once:true})
+     img.srcset = url.href + ' 1x'
+   }
+   setTimeout(retry, 600)
+ }
+ document.addEventListener('error', event => recover(event.target), true)
+ for (const img of document.images) {
+   if (img.complete && !img.naturalWidth) recover(img)
+ }
+ if (!matchMedia('(max-width:970px)').matches || navigator.connection?.saveData) return
+ // Start the next few rows ahead of a fast swipe, excluding hidden galleries.
+ const ahead = new IntersectionObserver(entries => {
+   for (const {target, isIntersecting} of entries) {
+     if (!isIntersecting) continue
+     ahead.unobserve(target)
+     target.loading = 'eager'
+   }
+ }, {rootMargin:'2100px 0px'})
+ document.querySelectorAll('main img[loading="lazy"]:not(.clients img,.map-preview img)').forEach(img => ahead.observe(img))
+})()
+
 ;(() => {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
  const header = document.querySelector('header')
@@ -128,7 +164,7 @@
 // Photo rendering presets. Keep the original documentation and zoom sources intact.
 ;(() => {
  // Avoid seams between SVG filter tiles in WebKit.
- if(navigator.vendor === 'Apple Computer, Inc.' || CSS.supports('-webkit-touch-callout','none')){
+ if(matchMedia('(max-width:970px)').matches || navigator.vendor === 'Apple Computer, Inc.' || CSS.supports('-webkit-touch-callout','none')){
    document.documentElement.classList.add('photo-ready','native-grades')
    return
  }

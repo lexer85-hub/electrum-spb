@@ -22,8 +22,8 @@ for (const place of destinations) {
     directionsMap.dataset.src = 'https://yandex.ru/map-widget/v1/?' + new URLSearchParams({ll:center, z:zoom, pt:center+',pm2blm'})
     if (directionsMap.hidden) {
       const image = preview.querySelector('img')
-      image.src = new URL('map-' + place.id + '.svg', image.src).href
-      activate.setAttribute('aria-label', 'Открыть Яндекс Карты — ' + title)
+      image.src = new URL('map-' + place.id + '-metro.svg', image.src).href
+      activate.setAttribute('aria-label', 'Открыть Яндекс Карты — ' + title + ', метро ' + (place.id === 'office' ? 'Гражданский проспект' : 'Девяткино'))
     } else {
       directionsMap.src = directionsMap.dataset.src
     }
