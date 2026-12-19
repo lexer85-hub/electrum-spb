@@ -12,6 +12,12 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
       <span>Электронная почта<strong>${recipient}</strong></span>
     </a>
+    <div class="copy-tools">
+      <button type="button" data-copy="address">Скопировать адрес</button>
+      <button type="button" data-copy="letter">Скопировать письмо</button>
+      <small role="status"></small>
+      <textarea hidden readonly aria-label="Текст для копирования"></textarea>
+    </div>
     <a href="tel:+78125660297">${phone}<span>Санкт-Петербург<strong>+7 812 566-02-97</strong></span></a>
     <a href="tel:+74951081168">${phone}<span>Москва<strong>+7 495 108-11-68</strong></span></a>`
   document.body.append(box)
@@ -34,7 +40,7 @@
     group.className = 'contact-channels'
     footerMail.replaceWith(group)
     group.append(footerMail, link.cloneNode(true))
-    box.append(link.cloneNode(true))
+    if (maxProfile) box.append(link.cloneNode(true))
     const header = document.querySelector('header .contact')
     const call = header.querySelector('a[href^="tel:"]')
     call.className = 'call-office'
@@ -43,12 +49,38 @@
     link.setAttribute('aria-label', maxProfile ? 'Написать в MAX' : 'Написать в MAX — скоро')
     link.firstChild.replaceWith(Object.assign(document.createElement('span'), {textContent:'MAX'}))
     header.classList.add('quick-contact')
-    header.replaceChildren(call, link)
+    header.replaceChildren(call)
+    if (maxProfile) header.append(link)
   }
   box.querySelector('.dismiss').onclick = () => box.close()
   box.onclick = e => { if (e.target === box) box.close() }
-  window.openLetter = (subject = 'Запрос на подбор оборудования') => {
-    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject)
+  const notice = box.querySelector('[role=status]')
+  const fallback = box.querySelector('textarea')
+  const copyLetter = box.querySelector('[data-copy=letter]')
+  let draft = ''
+  box.querySelectorAll('[data-copy]').forEach(button => {
+    button.onclick = async () => {
+      const address = button.dataset.copy === 'address'
+      const text = address ? recipient : draft
+      fallback.hidden = true
+      try {
+        await navigator.clipboard.writeText(text)
+        notice.textContent = address ? 'Адрес скопирован' : 'Письмо скопировано'
+      } catch {
+        notice.textContent = 'Скопируйте выделенный текст'
+        fallback.value = text
+        fallback.hidden = false
+        fallback.focus()
+        fallback.select()
+      }
+    }
+  })
+  window.openLetter = (subject = 'Запрос на подбор оборудования', body = '') => {
+    notice.textContent = ''
+    fallback.hidden = true
+    copyLetter.hidden = !body
+    draft = body
+    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '')
     box.showModal()
     box.scrollTop = 0
   }
@@ -57,6 +89,7 @@
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     const title = document.querySelector('main h1')?.textContent.trim()
-    openLetter(new URL(link.href).searchParams.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined))
+    const params = new URL(link.href).searchParams
+    openLetter(params.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined), params.get('body') || '')
   })
 })()

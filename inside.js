@@ -56,3 +56,15 @@ if(photos.length){
  view.onkeydown=e=>{if(e.key==='ArrowRight')displayPhoto(current+1);if(e.key==='ArrowLeft')displayPhoto(current-1)}
  view.onclick=e=>{if(e.target===view)view.close()}
 }
+
+document.querySelectorAll('.scroll-help + .scroll').forEach(region => {
+  const update = () => {
+    const overflow = region.scrollWidth > region.clientWidth
+    region.previousElementSibling.hidden = !overflow
+    region.tabIndex = overflow ? 0 : -1
+  }
+  const observer = new ResizeObserver(update)
+  observer.observe(region)
+  observer.observe(region.querySelector('table'))
+  update()
+})

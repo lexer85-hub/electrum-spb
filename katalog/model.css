@@ -93,3 +93,12 @@
  .model .visual{background:white}
  .model .visual img{mix-blend-mode:normal;filter:none!important}
 }
+
+@media screen and (max-width:760px){
+ .model .visual.product{order:2;margin:16px 0 0}
+ .model .config{display:flex;flex-direction:column}
+ .model .actions{margin-top:16px}
+ .model .hint{order:1;margin-bottom:0}
+ .model fieldset{margin-top:16px}
+ .model .limits{margin-top:14px}
+}

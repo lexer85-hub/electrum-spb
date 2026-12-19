@@ -68,3 +68,10 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
  .quick-contact a.call-office{width:44px;padding:0}
  .quick-contact .call-office svg{width:21px;height:21px}
 }
+
+.write-mail .copy-tools{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 12px}
+.copy-tools button{font:600 15px/1.3 Exo,Arial,sans-serif;color:var(--nav);padding:8px 0}
+.copy-tools button:hover{text-decoration:underline;text-underline-offset:4px}
+.copy-tools small{width:100%;color:var(--muted)}
+.copy-tools small:empty{display:none}
+.copy-tools textarea{width:100%;height:90px;font:16px/1.4 Arial,sans-serif}

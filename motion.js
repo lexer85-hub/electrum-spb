@@ -39,36 +39,8 @@
  },{rootMargin:'0px 0px -3% 0px'})
  document.querySelectorAll('main>section:not(.hero),main>.pick,.inside .article .wrap>img,.inside .address,.inside .grid,.clientsTitle,.gallery').forEach(el=>enter.observe(el))
 
- const figures=document.querySelectorAll('.features .num')
- if(!figures.length)return
- const counter = new IntersectionObserver(entries=>{
-   for(const {target,isIntersecting} of entries){
-     if(!isIntersecting)continue
-     counter.unobserve(target)
-     if(reduced.matches)continue
-     const original=target.textContent
-     const end=Number(target.dataset.count)
-     target.setAttribute('aria-hidden','true')
-     const label=document.createElement('span')
-     label.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'
-     label.textContent=original
-     target.before(label)
-     const start=performance.now()
-     function draw(now){
-       const t=Math.min(1,Math.max(0,(now-start)/1200))
-       if(t>=1||reduced.matches){target.textContent=original;return}
-       const value=Math.floor(end*(1-(1-t)**3))
-       const n=String(value).replace(/(\d)(\d{3})$/, '$1\u00a0$2')
-       target.textContent = end===20 ? n+' '+(value===1?'год':value>1&&value<5?'года':'лет')+' опыта' :
-         end===3000 ? (value<30?'': '30–')+n+' кВт' : 'До '+n+' кг/ч'
-       requestAnimationFrame(draw)
-     }
-     requestAnimationFrame(draw)
-   }
- },{threshold:.35})
- figures.forEach((el,i)=>{el.dataset.count=[3000,5400,20][i];counter.observe(el)})
-
  const clients=document.querySelector('.clients')
+ if(!clients)return
  const heading=document.querySelector('.clientsTitle')
  const container=document.createElement('div')
  container.className='belt'

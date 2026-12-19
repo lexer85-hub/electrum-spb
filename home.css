@@ -292,3 +292,17 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
  .hero .play{padding:0;gap:6px}
  .hero .play i{width:32px;height:32px;font-size:13px}
 }
+
+#pick,#factory{scroll-margin-top:94px}
+#production .play{color:var(--nav);padding:0}
+#production .play i{border-color:currentColor}
+.hero .actions{max-width:57%}
+@media(max-width:970px){
+ .hero .actions{max-width:100%}
+ #pick,#factory{scroll-margin-top:74px}
+}
+@media(max-width:540px){
+ .hero .actions{display:grid;grid-template-columns:1fr}
+ .hero .actions .btn{font-size:16px}
+ #production .actions{gap:12px 20px}
+}
