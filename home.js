@@ -147,7 +147,7 @@ function syncPlayback(){
 new IntersectionObserver(([entry])=>{
  filmNearby=entry.isIntersecting
  prepareFilm()
-},{rootMargin:'800px 0px'}).observe(factory)
+},{rootMargin:'800px 0px 1800px'}).observe(factory)
 pause.onclick=()=>{
  manualPause=!film.paused
  started=true
