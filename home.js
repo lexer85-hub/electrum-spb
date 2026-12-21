@@ -100,12 +100,54 @@ function reflectPlayback(){
  pause.textContent=film.paused?'▶':'Ⅱ'
  pause.setAttribute('aria-label',film.paused?'Воспроизвести видео':'Приостановить видео')
 }
+let filmNearby=false,retries=0,stallTimer,lastTime=0
+function canPlay(){
+ return factory.classList.contains('cinema')&&!document.hidden&&inView&&!manualPause&&!dlg.open
+  &&(started||(!motionPreference.matches&&!navigator.connection?.saveData))
+}
+function prepareFilm(){
+ if(!factory.classList.contains('cinema')||!filmNearby||document.hidden)return
+ if(!film.poster)film.poster='assets/workshop-poster.jpg'
+ if(!motionPreference.matches&&!navigator.connection?.saveData){
+  film.preload='auto'
+  if(!film.src)film.src=film.dataset.src
+ }
+}
+function watchProgress(){
+ clearTimeout(stallTimer)
+ if(canPlay()&&!film.paused)stallTimer=setTimeout(retryFilm,8000)
+}
+function retryFilm(){
+ clearTimeout(stallTimer)
+ if(!canPlay()||!film.src)return
+ if(retries>=2){
+  failed=true
+  setFactoryMode()
+  return
+ }
+ retries++
+ const resumeAt=film.currentTime||lastTime
+ film.src=film.dataset.src+'&retry='+retries
+ film.currentTime=resumeAt
+ syncPlayback()
+}
+film.addEventListener('timeupdate',()=>{
+ if(film.currentTime===lastTime||film.readyState<2)return
+ lastTime=film.currentTime
+ watchProgress()
+})
 function syncPlayback(){
- if(!factory.classList.contains("cinema")||document.hidden||!inView||manualPause||dlg.open){film.pause();return}
- if((motionPreference.matches||navigator.connection?.saveData)&&!started){film.pause();return}
+ prepareFilm()
+ if(!canPlay()){clearTimeout(stallTimer);film.pause();return}
+ if(film.error){retryFilm();return}
  if(!film.src)film.src=film.dataset.src
  film.play().catch(reflectPlayback)
+ watchProgress()
 }
+new IntersectionObserver(([entry])=>{
+ filmNearby=entry.isIntersecting
+ prepareFilm()
+},{rootMargin:'800px 0px'}).observe(factory)
 pause.onclick=()=>{
  manualPause=!film.paused
  started=true
@@ -145,9 +187,27 @@ function updateChapter(){
  if(!factory.classList.contains('cinema'))return
  const position=film.currentTime/chapterSeconds
  showStep(Math.min(Math.floor(position),slides.length-1))
- factory.style.setProperty('--played',(position-activeStep)*100+'%')
+ chapters[activeStep].style.setProperty('--played',(position-activeStep)*100+'%')
 }
-film.addEventListener('timeupdate',updateChapter)
+// Keep the bar in sync with playback between the browser's sparse timeupdate events.
+let progressFrame
+function stopProgress(){
+ cancelAnimationFrame(progressFrame)
+ updateChapter()
+}
+function drawProgress(){
+ updateChapter()
+ if(!film.paused&&!film.ended&&factory.classList.contains('cinema')){
+  progressFrame=requestAnimationFrame(drawProgress)
+ }
+}
+film.addEventListener('playing',()=>{
+ cancelAnimationFrame(progressFrame)
+ drawProgress()
+})
+for(const event of ['pause','waiting','ended','emptied','error']){
+ film.addEventListener(event,stopProgress)
+}
 film.addEventListener('seeked',updateChapter)
 function chooseStep(index){
  showStep(index)
@@ -164,12 +224,13 @@ function setFactoryMode(){
  showStep(Math.max(0,activeStep))
  if(!cinema&&film.src){
   film.pause()
+  clearTimeout(stallTimer)
   film.removeAttribute('src')
   film.load()
  }else if(cinema&&activeStep>0)chooseStep(activeStep)
  syncPlayback()
 }
-film.onerror=()=>{if(film.hasAttribute('src')){failed=true;setFactoryMode()}}
+film.onerror=()=>{if(film.error)retryFilm()}
 photosOnly.addEventListener('change',setFactoryMode)
 setFactoryMode()
 let touchStart

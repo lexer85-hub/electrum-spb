@@ -262,7 +262,7 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 .factory:not(.cinema) h2{font-size:clamp(26px,7vw,36px)}
 .factory:not(.cinema) h3{font-size:clamp(22px,6vw,27px)}
 .factory:not(.cinema) p{font-size:16px}
-.factory.cinema{padding:0;height:clamp(450px,42.55vw,810px);background:#041e31 url(assets/factory-design.jpg) center/cover}
+.factory.cinema{padding:0;height:clamp(450px,42.55vw,810px);background:#041e31 url(assets/workshop-poster.jpg) center/cover}
 .factory.cinema video,.cinema:after{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cinema video:not([src]){visibility:hidden}
 .cinema:after{content:"";background:linear-gradient(0deg,#001627f5,transparent 52%),radial-gradient(ellipse 64% 91% at 90% 8%,#001a31f5 5%,#001a31cf 49%,transparent 90%);pointer-events:none}
@@ -277,7 +277,7 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 .cinema .chapters button:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#ffffff59}
 .cinema .chapters button[aria-pressed=true],.cinema .chapters button:hover{color:white}
 .cinema .chapters button[aria-pressed=true]:before{background:linear-gradient(to right,#25caff var(--played,0%),#f4fcff 0)}
-.cinema .chapters button:hover:before{background:#25caff}
+.cinema .chapters button[aria-pressed=false]:hover:before{background:#25caff}
 .factory:fullscreen{height:100%;background:#000}
 .factory:fullscreen video{object-fit:contain}
 @media(prefers-reduced-motion:no-preference){
