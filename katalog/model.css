@@ -102,3 +102,8 @@
  .model fieldset{margin-top:16px}
  .model .limits{margin-top:14px}
 }
+
+.model-price{margin:18px 0 0}
+.model-price strong{display:block;color:var(--ink,#0b3049);font:700 clamp(23px,3vw,32px)/1.2 Exo,Arial,sans-serif}
+.model-price span{display:block;margin-top:5px;font-size:14px;line-height:1.45}
+@media print{.model-price,.page-ending{display:none!important}}

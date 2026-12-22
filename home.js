@@ -78,13 +78,13 @@ function ask(subject,body){
  if(dlg.open)dlg.close()
  openLetter(subject,body)
 }
-const models=[[100,135,1],[160,216,1],[200,270,1],[400,540,1],[30,40,2],[60,81,2],[90,121,2],[120,162,2],[180,243,2]]
+const models=[[100,150,1],[160,240,1],[200,300,1],[400,600,1],[30,45,2],[60,90,2],[90,135,2],[200,300,2]]
 $('#pick').onsubmit=e=>{
  e.preventDefault()
  let n=Number($('input').value),kind=$('#pick select').selectedIndex
  const list=models.filter(([k,v,t])=>v>=n&&(!kind||kind===t)).sort((a,b)=>a[1]-b[1])
- let s='<h2>От '+n+' кг/ч сухого пара</h2><p>'+(list.length?'Серийные модели с указанной или большей производительностью. Подбор предварительный. Уточните давление, параметры воды и электропитания у инженера.':'Среди девяти серийных моделей нет совпадений. Запросите индивидуальный подбор.')+'</p>'
- for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>'+v+' кг/ч · '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/gejzer-'+k+(t===2?'t':'')+'/?flow='+encodeURIComponent(n)+'">Характеристики</a></div>'}
+ let s='<h2>От '+n+' кг/ч пара</h2><p>'+(list.length?'Модели с подходящей максимальной производительностью по спецификации. Подбор предварительный. Уточните давление, параметры воды и электропитания у инженера.':'В подборщике нет совпадений. Запросите индивидуальный подбор.')+'</p>'
+ for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>до '+v+' кг/ч · до '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/gejzer-'+k+(t===2?'t':'')+'/?flow='+encodeURIComponent(n)+'">Характеристики</a></div>'}
  popup(s+'<button class="btn" id="request">Запросить подбор</button>')
  const heating=$('#pick select').value
  $('#request').onclick=()=>ask('Подбор парогенератора от '+n+' кг/ч'+(kind?' · '+heating:''),
