@@ -1,0 +1,9 @@
+#nav a{white-space:nowrap}
+#nav a[aria-current]{color:#006da4;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:7px}
+@media(min-width:971px) and (max-width:1320px){
+ #nav{gap:clamp(10px,1.1vw,15px);font-size:clamp(14px,1.32vw,16px)}
+ header .row{gap:12px}
+}
+@media(max-width:970px){
+ #nav a[aria-current]{text-underline-offset:4px}
+}
