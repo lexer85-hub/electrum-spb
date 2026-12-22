@@ -78,7 +78,7 @@ function ask(subject,body){
  if(dlg.open)dlg.close()
  openLetter(subject,body)
 }
-const models=[[100,150,1],[160,240,1],[200,300,1],[400,600,1],[30,45,2],[60,90,2],[90,135,2],[200,300,2]]
+const models=[[100,150,1],[160,240,1],[200,300,1],[400,600,1],[30,45,2],[60,90,2],[90,135,2],[120,180,2],[180,270,2],[200,300,2]]
 $('#pick').onsubmit=e=>{
  e.preventDefault()
  let n=Number($('input').value),kind=$('#pick select').selectedIndex
