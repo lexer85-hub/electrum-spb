@@ -2,7 +2,70 @@
   const key = 'electrum-analytics-v1'
   const lifetime = 180 * 86400000
   const policy = new URL('assets/pd.pdf', document.currentScript.src)
-  const settings = document.querySelector('#privacy .cookie-settings')
+  const counterId = 115291581
+  const production = ['electrum-spb.ru', 'www.electrum-spb.ru'].includes(location.hostname)
+  let permitted = false
+  let loading = false
+  let ready = false
+  let active = false
+
+  function updateCounter(allowed) {
+    if (!production) return
+    permitted = allowed
+    if (!allowed) {
+      if (active) {
+        window.ym(counterId, 'destruct')
+        active = false
+        for (const name of ['_ym_uid', '_ym_d', '_ym_isad', '_ym_visorc']) {
+          const expired = name + '=; Path=/; Max-Age=0'
+          document.cookie = expired
+          document.cookie = expired + '; Domain=electrum-spb.ru'
+        }
+      }
+      return
+    }
+    if (active || loading) return
+    if (ready) {
+      document.body.classList.add('ym-disable-keys')
+      window.ym(counterId, 'init', {
+        webvisor: false, clickmap: false, trackLinks: false, ecommerce: false,
+        accurateTrackBounce: true
+      })
+      active = true
+      return
+    }
+    loading = true
+    window.ym = window.ym || function () {
+      (window.ym.a = window.ym.a || []).push(arguments)
+    }
+    window.ym.l = Date.now()
+    const tag = document.createElement('script')
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js'
+    tag.async = true
+    tag.onload = () => {
+      ready = true
+      loading = false
+      // Consent can be withdrawn before the script finishes loading.
+      if (permitted) updateCounter(true)
+    }
+    tag.onerror = () => {
+      loading = false
+      tag.remove()
+    }
+    document.head.append(tag)
+  }
+
+  let settings = document.querySelector('#privacy .cookie-settings')
+  const copyright = document.querySelector('.site-footer .signature small')
+  if (!settings && copyright) {
+    settings = document.createElement('button')
+    settings.type = 'button'
+    settings.className = 'cookie-settings'
+    settings.setAttribute('aria-controls', 'cookie-banner')
+    settings.textContent = 'Настройки cookies'
+    settings.style.cssText = 'display:block;color:inherit;background:none;padding:6px 0'
+    copyright.append(settings)
+  }
 
   const banner = document.createElement('div')
   banner.id = 'cookie-banner'
@@ -35,7 +98,7 @@
   function apply(allowed) {
     banner.hidden = allowed !== null
     settings?.setAttribute('aria-expanded', String(!banner.hidden))
-    // Future Metrika integration must start only on explicit opt-in.
+    updateCounter(allowed === true)
     window.dispatchEvent(new CustomEvent('electrum:analytics', {detail: {allowed: allowed === true}}))
   }
 
