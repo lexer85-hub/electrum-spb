@@ -8,11 +8,29 @@
   let loading = false
   let ready = false
   let active = false
+  const pendingGoals = []
+
+  // mail.js cancels some mailto links to show the contact chooser first.
+  // Listen after its document handler and send only fixed event names.
+  window.addEventListener('click', event => {
+    if (!permitted || !event.isTrusted || event.defaultPrevented || event.button !== 0) return
+    const link = event.target.closest?.('a[href]')
+    if (!link || link.getAttribute('aria-disabled') === 'true') return
+    let goal
+    if (link.protocol === 'tel:') goal = 'contact_phone'
+    else if (link.protocol === 'mailto:') goal = 'contact_email'
+    else if (link.matches('.max-contact') && link.protocol === 'https:' &&
+             /(^|\.)max\.ru$/i.test(link.hostname)) goal = 'contact_max'
+    if (!goal) return
+    if (active) window.ym(counterId, 'reachGoal', goal)
+    else if (loading) pendingGoals.push(goal)
+  })
 
   function updateCounter(allowed) {
     if (!production) return
     permitted = allowed
     if (!allowed) {
+      pendingGoals.length = 0
       if (active) {
         window.ym(counterId, 'destruct')
         active = false
@@ -32,6 +50,7 @@
         accurateTrackBounce: true
       })
       active = true
+      for (const goal of pendingGoals.splice(0)) window.ym(counterId, 'reachGoal', goal)
       return
     }
     loading = true
@@ -50,6 +69,7 @@
     }
     tag.onerror = () => {
       loading = false
+      pendingGoals.length = 0
       tag.remove()
     }
     document.head.append(tag)
