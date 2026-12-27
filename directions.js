@@ -3,6 +3,8 @@ const directionsMap = document.querySelector('#warehouse iframe')
 const routeLink = document.querySelector('#warehouse .btn')
 const preview = document.querySelector('#warehouse .map-preview')
 const activate = preview.querySelector('button')
+const mapImage = activate.querySelector('img')
+const officeImage = mapImage.src
 preview.hidden = false
 
 function loadMap(place) {
@@ -13,19 +15,14 @@ function loadMap(place) {
   directionsMap.src = 'https://yandex.ru/map-widget/v1/?' + params
 }
 
-const nearby = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.isIntersecting)) return
-  nearby.disconnect()
-  loadMap(document.querySelector('.destinations [aria-pressed="true"]'))
-}, {rootMargin:'650px 0px'})
-nearby.observe(preview)
-
 function lockMap() {
   directionsMap.inert = true
+  directionsMap.removeAttribute('src')
   activate.hidden = false
 }
 
 activate.addEventListener('click', () => {
+  loadMap(document.querySelector('.destinations [aria-pressed="true"]'))
   activate.hidden = true
   directionsMap.inert = false
   directionsMap.focus({preventScroll:true})
@@ -41,7 +38,7 @@ for (const place of destinations) {
     for (const item of destinations) item.setAttribute('aria-pressed', String(item === place))
     directionsMap.title = title
     lockMap()
-    if (directionsMap.hasAttribute('src')) loadMap(place)
+    mapImage.src = place.id === 'storage' ? new URL('map-storage-metro.svg', officeImage).href : officeImage
     routeLink.href = 'https://yandex.ru/maps/?' + new URLSearchParams({rtext:'~'+point, rtt:'auto'})
     routeLink.setAttribute('aria-label', 'Построить маршрут — ' + title)
   })

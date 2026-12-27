@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Фото скоро появится</title>
+  <rect x="12" y="12" width="616" height="456" rx="26" fill="#edf6fb"/>
+  <g fill="none" stroke="#004d81" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="248" y="122" width="144" height="110" rx="16"/>
+    <path d="m249 207 36-36 44 44m-18-18 33-33 47 47"/>
+    <circle cx="360" cy="148" r="9" fill="#009add" stroke="none"/>
+  </g>
+  <text x="320" y="331" fill="#004d81" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">Скоро</text>
+</svg>

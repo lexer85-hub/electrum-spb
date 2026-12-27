@@ -7,7 +7,7 @@
 .company-block p{color:var(--muted);text-wrap:pretty}
 .company-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:Exo,Arial,sans-serif}
 .company-history{background:var(--wash)}
-.milestones{display:grid;grid-template-columns:repeat(4,1fr);margin:36px 0 0;padding:0;list-style:none}
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);row-gap:36px;margin:36px 0 0;padding:0;list-style:none}
 .milestones li{position:relative;border-top:2px solid #bbd9e8;padding:22px 24px 0 0}
 .milestones li:before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;background:var(--sky);border-radius:50%}
 .milestones time{font:700 clamp(38px,3.4vw,56px)/1.1 Exo,sans-serif;color:var(--nav)}
@@ -44,7 +44,8 @@
 .company details[open] summary:before{content:"−"}
 
 .company-intro{scroll-margin-top:94px;border-bottom:1px solid var(--line)}
-.inside main .company-intro .company-photo img{object-position:center}
+.inside main .company-intro .company-photo img{object-position:50% 14%}
+.inside main .page-cover>img[src*="company-laboratory"]{object-position:72% 45%}
 @media(max-width:760px){
  .company-intro .company-photo{order:-1}
 }

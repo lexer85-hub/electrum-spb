@@ -53,7 +53,7 @@ RewriteRule ^peredvizhnye-i-avtonomnye-parogeneratory/?$ https://electrum-spb.ru
 RewriteRule ^pishhevaya-promyshlennost/?$ https://electrum-spb.ru/pishhevaja-promyshlennost/ [R=301,L,NC]
 RewriteRule ^preimushhestva-elektricheskih-elektrodnyh-parogeneratorov/?$ https://electrum-spb.ru/2025/07/preimushhestva-jelektricheskih-jelektrodnyh-parogeneratorov/ [R=301,L,NC]
 RewriteRule ^preimushhestva-i-naznachenie-tenovyh-parogeneratorov/?$ https://electrum-spb.ru/2025/09/preimushhestva-i-naznachenie-tjenovyh-parogeneratorov/ [R=301,L,NC]
-RewriteRule ^preimushhestva-induktsionnyh-kotlov/?$ https://electrum-spb.ru/2025/11/preimushhestva-indukcionnyh-kotlov/ [R=301,L,NC]
+RewriteRule ^(?:preimushhestva-induktsionnyh-kotlov|2025/11/preimushhestva-indukcionnyh-kotlov)/?$ https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/ [R=301,L,NC]
 RewriteRule ^primechanie/?$ https://electrum-spb.ru/katalog/ [R=301,L,NC]
 RewriteRule ^primenenie-parogeneratornyh-ustanovok-v-razlichnyh-otraslyah-promyshlennosti/?$ https://electrum-spb.ru/2025/09/primenenie-parogeneratornyh-ustanovok-v-razlichnyh-otrasljah-promyshlennosti/ [R=301,L,NC]
 RewriteRule ^primenenie-promyshlennogo-elektricheskogo-parogeneratora-dlya-nagreva-razlichnyh-sred/?$ https://electrum-spb.ru/sfery-primenenija/ [R=301,L,NC]

@@ -42,6 +42,7 @@
 
 .story .lab-intro figure img{height:clamp(260px,25vw,370px);display:block}
 .story .lab-intro figure.product-shot img{object-fit:contain;background:var(--wash);padding:14px}
+.story .lab-intro figure.separator-shot img{background:transparent}
 .story .product-shot a{background:var(--wash);border-radius:10px}
 .story .product-shot img{mix-blend-mode:multiply}
 .story .lab-reference details p{padding:0;margin:0 0 16px}

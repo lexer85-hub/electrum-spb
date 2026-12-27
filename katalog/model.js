@@ -1,8 +1,10 @@
 const model = document.querySelector('.model')
 const zoom = model.querySelector('.visual button')
 const picture = model.querySelector('.visual img')
-zoom.onclick = () => picture.click()
-picture.tabIndex = -1
+if (zoom && picture) {
+  zoom.onclick = () => picture.click()
+  picture.tabIndex = -1
+}
 const quote = model.querySelector('.btn')
 const flow = Number(new URLSearchParams(location.search).get('flow'))
 function updateSelection() {

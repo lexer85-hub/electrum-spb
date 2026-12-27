@@ -17,5 +17,6 @@ for (const item of topics) {
     showTopic(id)
   })
 }
-showTopic(history.state?.topic || '0')
+const savedTopic = history.state?.topic
+showTopic(topics.some(item => item.dataset.filter === savedTopic) ? savedTopic : '0')
 topicBar.hidden = false

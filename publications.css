@@ -10,6 +10,7 @@
 .feature{position:absolute;inset:0 0 0 auto;z-index:-2;width:66%;overflow:hidden;display:grid;align-content:center}
 .feature .ill{min-width:480px}
 .thumb{display:grid;align-content:center;width:100%;aspect-ratio:1.75;overflow:hidden;border-radius:8px}
+.thumb .separator{aspect-ratio:1.75;background:var(--wash) url(assets/separatory_kondensata.webp) center / auto 94% no-repeat;background-blend-mode:multiply}
 .filters:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .filters button{cursor:pointer;background:var(--wash);color:var(--nav);border:0;border-radius:7px;padding:12px 18px;font:650 17px/1.2 Exo,Arial,sans-serif}
 .filters button:hover{background:#d6ecf7}
