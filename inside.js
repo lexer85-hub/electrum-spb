@@ -5,7 +5,7 @@ menu.onclick = () => menu.setAttribute('aria-expanded',nav.classList.toggle('ope
 nav.onclick = closeMenu
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
 const tabs = document.querySelectorAll('.tabs a')
-function selectTab() {
+function selectTab(event) {
   const target = document.getElementById(location.hash.slice(1))
   const wasHidden = target?.matches('#models, .full-spec [id]') && target.closest('[hidden], details:not([open])')
   const fullTable = target?.closest('details.full-spec')
@@ -17,7 +17,9 @@ function selectTab() {
     else tab.removeAttribute('aria-current')
   }
   // Native fragment scrolling runs before a hidden panel can be revealed.
-  if (wasHidden) target.scrollIntoView({block:'start'})
+  if (wasHidden || (event?.type === 'hashchange' && target?.matches('#info1') && document.querySelector('.overview'))) {
+    target.scrollIntoView({block:'start'})
+  }
 }
 selectTab()
 window.addEventListener('hashchange', selectTab)
