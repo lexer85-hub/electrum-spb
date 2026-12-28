@@ -9,6 +9,13 @@ const quote = model.querySelector('.btn')
 const flow = Number(new URLSearchParams(location.search).get('flow'))
 function updateSelection() {
   const choice = model.querySelector('input:checked')
+  if (!choice) return
+  if (choice.dataset.request) {
+    model.querySelector('.model-price strong').textContent = choice.dataset.cost
+    model.querySelector('.model-price span').textContent = choice.dataset.caption
+    quote.href = choice.dataset.request
+    return
+  }
   const name = model.querySelector('h1').textContent
   if (choice.dataset.optionFlow) {
     model.querySelector('[data-flow]').textContent = choice.dataset.optionFlow
@@ -23,6 +30,9 @@ function updateSelection() {
     'Рабочее давление: ___ МПа', 'Город доставки: ___', '', 'Укажите, пожалуйста, стоимость и срок поставки.'].join('\r\n')
   quote.href = 'mailto:baltic@termal.ru?subject=' + encodeURIComponent('Запрос КП на «' + name + '», ' + option) + '&body=' + encodeURIComponent(body)
 }
-model.querySelector('fieldset').onchange = updateSelection
-window.addEventListener('pageshow', updateSelection)
-updateSelection()
+const options = model.querySelector('fieldset')
+if (options) {
+  options.addEventListener('change', updateSelection)
+  window.addEventListener('pageshow', updateSelection)
+  updateSelection()
+}

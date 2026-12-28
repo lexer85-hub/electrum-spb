@@ -85,7 +85,7 @@ $('#pick').onsubmit=e=>{
  const list=models.filter(([k,v,t])=>v>=n&&(!kind||kind===t)).sort((a,b)=>a[1]-b[1])
  let s='<h2>От '+n+' кг/ч пара</h2><p>'+(list.length?'Модели с подходящей максимальной производительностью по спецификации. Подбор предварительный. Уточните давление, параметры воды и электропитания у инженера.':'В подборщике нет совпадений. Запросите индивидуальный подбор.')+'</p>'
  for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>до '+v+' кг/ч · до '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/gejzer-'+k+(t===2?'t':'')+'/?flow='+encodeURIComponent(n)+'">Характеристики</a></div>'}
- if(kind!==1)s+='<p>Для ТЭНовой модели «Гейзер-240» (240 кВт) расход пара уточните у инженера. <a class="more" href="./katalog/tjenovye-parogeneratory/#info1">Запросить параметры</a></p>'
+ if(kind!==1)s+='<p>Для ТЭНовой модели «Гейзер-240» (240 кВт) расход пара уточните у инженера. <a class="more" href="./katalog/tjenovye-parogeneratory/gejzer-240/">Запросить параметры</a></p>'
  popup(s+'<button class="btn" id="request">Запросить подбор</button>')
  const heating=$('#pick select').value
  $('#request').onclick=()=>ask('Подбор парогенератора от '+n+' кг/ч'+(kind?' · '+heating:''),

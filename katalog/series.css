@@ -8,3 +8,9 @@
 @media(max-width:550px){.series-links div{display:grid;grid-template-columns:repeat(2,1fr)}.inside .series-links a:not(.btn){text-align:center;padding:12px 3px;font-size:15px}}
 .series-placeholder{display:block;width:min(100%,520px);justify-self:center}
 @media(max-width:970px){.series-placeholder{max-width:380px}}
+.series-links a{display:flex;align-items:center;justify-content:center;text-align:center}
+.inside .scroll tbody th a:not(.btn){color:var(--nav);display:inline-block}
+.scroll tr:target{outline:2px solid var(--sky);outline-offset:-2px}
+.panels [id],.panels>div{scroll-margin-top:100px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.sheets a{padding:10px 14px;background:var(--wash);border-radius:6px}

@@ -6,7 +6,8 @@ nav.onclick = closeMenu
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
 const tabs = document.querySelectorAll('.tabs a')
 function selectTab() {
-  const active = [...tabs].find(tab => tab.hash === location.hash) || tabs[0]
+  const target = document.getElementById(location.hash.slice(1))
+  const active = [...tabs].find(tab => document.querySelector(tab.hash)?.contains(target)) || tabs[0]
   for (const tab of tabs) {
     document.querySelector(tab.hash).hidden = tab !== active
     if (tab === active) tab.setAttribute('aria-current', 'true')
