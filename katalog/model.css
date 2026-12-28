@@ -98,9 +98,6 @@
 
 @media screen and (max-width:760px){
  .model .visual{order:2;margin:16px 0 0}
- .model .config{display:flex;flex-direction:column}
- .model .actions{margin-top:16px}
- .model .hint{order:1;margin-bottom:0}
  .model fieldset{margin-top:16px}
  .model .limits{margin-top:14px}
 }
@@ -129,4 +126,26 @@
  .model-price{margin-top:12px}
  .model-price strong{font-size:24px}
  .model-price span{font-size:13px;line-height:1.35}
+}
+
+@media screen{
+ .model .config{display:flex;flex-direction:column}
+ .model .config .actions{margin-top:16px}
+ .model .config .hint{order:1;margin-bottom:0}
+ .inside .model .model-price{margin-bottom:0}
+ .model .model-price span{color:var(--muted)}
+ .model .metrics span,.model .limits span{line-height:1.35;text-wrap:balance;hyphens:manual}
+ .model .limits span{display:block}
+}
+@media screen and (min-width:761px) and (max-height:820px){
+ .inside .crumb{padding-block:14px}
+ .model{margin:20px 0 36px}
+ .model .model-heading h1{font-size:clamp(32px,3.2vw,46px);margin:7px 0 14px}
+ .config fieldset{margin-top:14px}
+ .config legend{padding-bottom:6px}
+ .choices span{padding:9px 2px}
+ .config .limits{padding:12px 0}
+ .config .model-price{margin-top:12px}
+ .model .config .actions{margin-top:12px}
+ .config .btn{padding:13px 22px}
 }

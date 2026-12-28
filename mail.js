@@ -22,40 +22,34 @@
     <a href="tel:+74951081168">${phone}<span>Москва<strong>+7 495 108-11-68</strong></span></a>`
   document.body.append(box)
   const email = box.querySelector('.by-email')
+  const quote = document.querySelector('.model .config a.btn[href^="mailto:"]')
   {
-    const link = document.createElement('a')
-    link.className = 'max-contact'
-    if (maxProfile) {
-      link.href = maxProfile
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-    } else {
-      link.setAttribute('role', 'link')
-      link.setAttribute('aria-disabled', 'true')
-    }
-    link.textContent = 'Написать в MAX'
-    if (!maxProfile) link.insertAdjacentHTML('beforeend', '<small class="max-soon">Скоро</small>')
-    const footerMail = document.querySelector('footer .row a[href^="mailto:"]')
-    const group = document.createElement('div')
-    group.className = 'contact-channels'
-    footerMail.replaceWith(group)
-    const footerMax = link.cloneNode(true)
-    const label = document.createElement('span')
-    label.textContent = 'Мессенджер'
-    const status = footerMax.querySelector('.max-soon')
-    if (status) label.append(status)
-    footerMax.prepend(label)
-    group.append(footerMail, footerMax)
-    box.append(link.cloneNode(true))
     const header = document.querySelector('header .contact')
     const call = header.querySelector('a[href^="tel:"]')
     call.className = 'call-office'
     call.setAttribute('aria-label', 'Позвонить в Санкт-Петербург, ' + call.textContent)
     call.innerHTML = phone + '<span>' + call.textContent + '</span><b>Позвонить</b>'
-    link.setAttribute('aria-label', maxProfile ? 'Написать в MAX' : 'Написать в MAX — скоро')
-    link.firstChild.replaceWith(Object.assign(document.createElement('span'), {textContent:'MAX'}))
     header.classList.add('quick-contact')
-    header.replaceChildren(call, link)
+    header.replaceChildren(call)
+    if (maxProfile) {
+      const link = document.createElement('a')
+      link.className = 'max-contact'
+      link.href = maxProfile
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'Написать в MAX'
+      box.append(link.cloneNode(true))
+      const footerMail = document.querySelector('footer .row a[href^="mailto:"]')
+      const group = document.createElement('div')
+      group.className = 'contact-channels'
+      footerMail.replaceWith(group)
+      const footerMax = link.cloneNode(true)
+      footerMax.insertAdjacentHTML('afterbegin', '<span>Мессенджер</span>')
+      group.append(footerMail, footerMax)
+      link.setAttribute('aria-label', 'Написать в MAX')
+      link.innerHTML = '<span>MAX</span>'
+      header.append(link)
+    }
     const bar = document.createElement('div')
     bar.className = 'mobile-contacts'
     bar.setAttribute('role', 'group')
@@ -70,8 +64,9 @@
     dial.innerHTML = phone + 'Позвонить'
     dial.onclick = () => openLetter(undefined, '', 'call')
     write.className = 'btn'
-    write.append(email.querySelector('svg').cloneNode(true), 'Написать')
+    write.append(email.querySelector('svg').cloneNode(true), quote ? 'Запросить КП' : 'Написать')
     write.onclick = () => {
+      if (quote) return openRequest(quote)
       const title = document.querySelector('main h1')?.textContent.trim()
       openLetter(title ? 'Вопрос по теме «'+title+'»' : undefined, '', 'write')
     }
@@ -103,7 +98,7 @@
   })
   window.openLetter = (subject = 'Запрос на подбор оборудования', body = '', mode = 'all') => {
     box.dataset.mode = mode
-    box.querySelector('#write-title').textContent = {call:'Позвонить', write:'Написать', all:'Связаться с инженером'}[mode]
+    box.querySelector('#write-title').textContent = {call:'Позвонить', write:'Написать', quote:'Запросить КП', all:'Связаться с инженером'}[mode]
     notice.textContent = ''
     fallback.hidden = true
     copyLetter.hidden = !body
@@ -112,12 +107,16 @@
     box.showModal()
     box.scrollTop = 0
   }
+  function openRequest(link) {
+    const title = document.querySelector('main h1')?.textContent.trim()
+    const params = new URL(link.href).searchParams
+    openLetter(params.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined),
+      params.get('body') || '', link === quote ? 'quote' : 'all')
+  }
   document.addEventListener('click', e => {
     const link = e.target.closest('a.btn[href^="mailto:baltic@termal.ru"]')
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    const title = document.querySelector('main h1')?.textContent.trim()
-    const params = new URL(link.href).searchParams
-    openLetter(params.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined), params.get('body') || '')
+    openRequest(quote && link.closest('.page-ending') ? quote : link)
   })
 })()

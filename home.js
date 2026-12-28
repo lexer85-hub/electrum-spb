@@ -78,20 +78,61 @@ function ask(subject,body){
  if(dlg.open)dlg.close()
  openLetter(subject,body)
 }
-const models=[[100,150,1],[160,240,1],[200,300,1],[400,600,1],[30,45,2],[60,90,2],[90,135,2],[120,180,2],[180,270,2],[200,300,2]]
-$('#pick').onsubmit=e=>{
- e.preventDefault()
- let n=Number($('input').value),kind=$('#pick select').selectedIndex
- const list=models.filter(([k,v,t])=>v>=n&&(!kind||kind===t)).sort((a,b)=>a[1]-b[1])
- let s='<h2>От '+n+' кг/ч пара</h2><p>'+(list.length?'Модели с подходящей максимальной производительностью по спецификации. Подбор предварительный. Уточните давление, параметры воды и электропитания у инженера.':'В подборщике нет совпадений. Запросите индивидуальный подбор.')+'</p>'
- for(let [k,v,t] of list){let name='Гейзер-'+k+(t===2?'Т':'');s+='<div class="result"><h3>'+name+'</h3><p>до '+v+' кг/ч · до '+k+' кВт · '+(t===1?'Электродный':'ТЭНовый')+'</p><a class="more" href="./katalog/'+(t===1?'parogenerator-ehlektrodnyj':'tjenovye-parogeneratory')+'/gejzer-'+k+(t===2?'t':'')+'/?flow='+encodeURIComponent(n)+'">Характеристики</a></div>'}
- if(kind!==1)s+='<p>Для ТЭНовой модели «Гейзер-240» (240 кВт) расход пара уточните у инженера. <a class="more" href="./katalog/tjenovye-parogeneratory/gejzer-240/">Запросить параметры</a></p>'
- popup(s+'<button class="btn" id="request">Запросить подбор</button>')
- const heating=$('#pick select').value
- $('#request').onclick=()=>ask('Подбор парогенератора от '+n+' кг/ч'+(kind?' · '+heating:''),
-  ['Здравствуйте!', '', 'Прошу подобрать парогенератор и сообщить стоимость и срок поставки.',
-   'Расход пара: '+n+' кг/ч', 'Тип нагрева: '+heating, 'Рабочее давление: ', 'Город доставки: '].join('\r\n'))
+// Power (kW), maximum output (kg/h), heater type and standard starting price (RUB).
+const models = [
+  [100,150,1,300000], [160,240,1,350000], [200,300,1,400000], [400,600,1,800000],
+  [30,45,2,300000], [60,90,2,400000], [90,135,2,600000], [120,180,2,700000],
+  [180,270,2,900000], [200,300,2,900000]
+]
+const picker = $('#pick')
+const demand = $('#pick input')
+const heater = $('#pick select')
+function showMatches(n, kind, saved) {
+  const query = '?flow=' + encodeURIComponent(n)
+  const list = models.filter(([,v,t]) => v >= n && (!kind || kind === t))
+    .sort((a,b) => a[1] - b[1])
+    .map(([k,v,t,price]) => ({
+      name:'Гейзер-' + k + (t === 2 ? 'Т' : ''),
+      url:'./katalog/' + (t === 1 ? 'parogenerator-ehlektrodnyj' : 'tjenovye-parogeneratory') + '/gejzer-' + k + (t === 2 ? 't' : '') + '/' + query,
+      heat:t === 1 ? 'Электродный' : 'ТЭНовый', output:'до ' + v + ' кг/ч', power:'до ' + k + ' кВт',
+      price:'от ' + price.toLocaleString('ru-RU') + ' ₽'
+    }))
+  let s = '<h2>От ' + n + ' кг/ч пара</h2><p>' + (list.length
+    ? 'Предварительный подбор по максимальной подаче пара. Цены указаны для стандартного исполнения.'
+    : 'В подборщике нет совпадений. Запросите индивидуальный подбор.') + '</p><div class="compare"></div>'
+  for (const item of list) {
+    s += '<div class="result"><h3>' + item.name + '</h3><b>' + item.price + '</b><p>' +
+      item.output + ' · ' + item.power + ' · ' + item.heat + '</p><a class="more" href="' + item.url + '" aria-label="Открыть модель «' + item.name + '»">Открыть модель</a></div>'
+  }
+  if (kind !== 1) s += '<p>Для ТЭНовой модели «Гейзер-240» (240 кВт) расход пара уточните у инженера. <a class="more" href="./katalog/tjenovye-parogeneratory/gejzer-240/' + query + '">Запросить параметры</a></p>'
+  popup(s + '<button class="btn" id="request">Запросить подбор</button>')
+  const comparison = compareSteam($('#body .compare'), list, saved?.comparison)
+  const heating = heater.value
+  $('#request').onclick = () => ask('Подбор парогенератора от ' + n + ' кг/ч' + (kind ? ' · ' + heating : ''),
+    ['Здравствуйте!', '', 'Прошу подобрать парогенератор и сообщить стоимость и срок поставки.',
+     'Расход пара: ' + n + ' кг/ч', 'Тип нагрева: ' + heating, 'Рабочее давление: ', 'Город доставки: '].join('\r\n'))
+  // Store the results on this history entry only, without creating an extra Back step.
+  $('#body').onclick = e => {
+    if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    const results = {n, kind, top:dlg.scrollTop, comparison:comparison?.()}
+    history.replaceState({...history.state, results}, '')
+  }
+  if (saved) dlg.scrollTop = saved.top
 }
+picker.onsubmit = e => {
+  e.preventDefault()
+  showMatches(Number(demand.value), heater.selectedIndex)
+}
+window.addEventListener('pageshow', () => {
+  const saved = history.state?.results
+  if (!saved) return
+  demand.value = saved.n
+  heater.selectedIndex = saved.kind
+  showMatches(saved.n, saved.kind, saved)
+})
+dlg.addEventListener('close', () => {
+  if (history.state?.results) history.replaceState({...history.state, results:null}, '')
+})
 
 const factory=$('#factory'), pause=$('#pause'), expand=$('#expand')
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
