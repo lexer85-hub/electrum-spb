@@ -23,7 +23,7 @@ function updateSelection() {
     quote.href = choice.dataset.request
     return
   }
-  const name = model.querySelector('h1').textContent
+  const name = model.querySelector('.model-heading :is(h1,h2)').textContent
   const specs = []
   if (choice.dataset.optionFlow) {
     model.querySelector('[data-flow]').textContent = choice.dataset.optionFlow
