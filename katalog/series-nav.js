@@ -5,6 +5,12 @@
   const picker = document.querySelector('.series-switcher')
   const tabs = [...document.querySelectorAll('.series-tabs a')]
   const active = tabs.find(a => a.hasAttribute('aria-current'))
+  const materials = document.querySelector('.series-materials')
+  const sectionTabs = materials.querySelector('.tabs')
+  const about = document.querySelector('.series-summary a')
+  const entryURL = location.href
+  const modelPaths = new Set([new URL(card.dataset.page, entryURL).pathname, ...tabs.map(tab => tab.pathname)])
+  const modelSelector = '.series-switcher a, .model-heading h2 a, .series-materials a[href]:not([href^="#"])'
   const params = new URLSearchParams(location.search)
   const choices = [...card.querySelectorAll('input[type=radio]')]
   const price = card.querySelector('.model-price')
@@ -21,13 +27,23 @@
     if (input.dataset.request && !input.defaultChecked) return 'smooth'
     return ''
   }
-  function modelURL(href) {
+  function modelURL(href, hash) {
     const url = new URL(href, location.href)
+    if (hash !== undefined) url.hash = hash
     const choice = code(choices.find(el => el.checked))
     if (choice) url.searchParams.set('option', choice)
     else url.searchParams.delete('option')
     if (Number.isFinite(flow) && flow >= 1) url.searchParams.set('flow', flow)
     return url
+  }
+  // Only an explicitly opened section belongs in model URLs. The default card
+  // should still open at the top. Nested table anchors stay on their own page.
+  function sectionHash() {
+    const target = document.getElementById(location.hash.slice(1))
+    return materials.contains(target) ? sectionTabs.querySelector('[aria-current]').hash : ''
+  }
+  function isModel(link) {
+    return link.origin === location.origin && modelPaths.has(link.pathname)
   }
   function sync() {
     // model.js has already recalculated the active choice and both quote actions.
@@ -36,9 +52,10 @@
       const vat = price.dataset.vat.replace(/^База /, '').replace(/\.$/, '')
       conditions.textContent = (option?.dataset.extra ? 'Усиленное' : 'ПК-02') + ' · ' + vat
     }
-    for (const link of document.querySelectorAll('.series-switcher a, .model-heading h2 a, .series-materials a[href]')) {
-      if (link.closest('.series-materials') && !tabs.some(tab => tab.pathname === link.pathname)) continue
-      link.href = modelURL(link.href).href
+    const hash = sectionHash()
+    about.href = hash || '#description'
+    for (const link of document.querySelectorAll(modelSelector)) {
+      if (isModel(link)) link.href = modelURL(link.href, hash).href
     }
   }
   const requested = params.get('option')
@@ -74,7 +91,7 @@
     const content = show('Ссылка на «' + name + '»',
       '<input readonly aria-label="Прямая ссылка на модель"><button type="button" class="btn">Скопировать ссылку</button><small role="status"></small>')
     const input = content.querySelector('input')
-    input.value = modelURL(card.dataset.page).href
+    input.value = modelURL(card.dataset.page, sectionHash()).href
     input.onfocus = () => input.select()
     content.querySelector('button').onclick = async () => {
       const status = content.querySelector('small')
@@ -105,38 +122,124 @@
     new ResizeObserver(center).observe(strip)
     center()
   }
-  sync()
+
+  function showSection(tab) {
+    // Let inside.js select the tab and update the address, even when the
+    // requested panel was hidden when the user followed the link.
+    tab.click()
+    tab.focus({preventScroll:true})
+    materials.scrollIntoView({block:'start'})
+  }
+
+  // Keep the original table in the document for printing and the #spec fallback.
+  const specs = document.querySelector('.model-specs')
+  const more = card.querySelector('.all-spec')
+  if (specs && more && typeof HTMLDialogElement !== 'undefined') {
+    const dialog = document.createElement('dialog')
+    dialog.className = 'spec-dialog'
+    dialog.id = 'model-spec-dialog'
+    const title = specs.querySelector('h2')
+    title.id ||= 'model-spec-title'
+    dialog.setAttribute('aria-labelledby', title.id)
+    more.setAttribute('aria-haspopup', 'dialog')
+    more.setAttribute('aria-controls', dialog.id)
+    dialog.innerHTML = '<button type="button" class="spec-close" aria-label="Закрыть">×</button>'
+    specs.before(dialog)
+    dialog.append(specs)
+    function openSpecs() {
+      if (!dialog.open) dialog.showModal()
+      dialog.scrollTop = 0
+    }
+    more.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      openSpecs()
+    }
+    dialog.onclick = event => {
+      const link = event.target.closest('a[href]')
+      if (link || event.target.closest('.spec-close')) dialog.close()
+      if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        const tab = [...sectionTabs.querySelectorAll('a')].find(item => item.href === link.href)
+        if (tab) {
+          event.preventDefault()
+          showSection(tab)
+        }
+      }
+      if (event.target !== dialog) return
+      const box = dialog.getBoundingClientRect()
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close()
+    }
+    dialog.onclose = () => {
+      if (location.hash === '#spec') history.replaceState(history.state, '', location.pathname + location.search)
+    }
+    if (location.hash === '#spec') openSpecs()
+    addEventListener('hashchange', () => {
+      if (location.hash === '#spec') openSpecs()
+      else if (dialog.open) dialog.close()
+    })
+  }
+
+  // inside.js selects the panel with replaceState (no hashchange). Listen after
+  // its click handler and after compare.js rebuilds the two model links.
+  sectionTabs.addEventListener('click', sync)
+  materials.querySelector('.compare')?.addEventListener('change', sync)
+  addEventListener('hashchange', sync)
   addEventListener('pageshow', sync)
+  about.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    showSection(sectionTabs.querySelector('[aria-current]'))
+  }
+  sync()
 
-  // inside.js opens the selected panel after the browser's native fragment jump.
-  const description = document.getElementById('description')
-  if (description) addEventListener('hashchange', () => {
-    if (location.hash === '#description') description.scrollIntoView({block:'start'})
-  })
-
-  // Keep the page URL shareable. Carry scroll only to the next click in this tab.
+  // Transfer view state only within this tab. The public link needs only the
+  // model, chosen option, flow and section, never pixel positions or form state.
   const key = 'electrum-series-transition'
+  const details = [...materials.querySelectorAll('details')]
+  const selects = [...materials.querySelectorAll('.compare select')]
   document.addEventListener('click', event => {
-    const link = event.target.closest('.series-switcher a')
-    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest(modelSelector)
+    if (!link || !isModel(link) || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const fromList = materials.contains(link)
     if (link.pathname === location.pathname) {
       event.preventDefault()
+      if (fromList) {
+        const control = active || more
+        control?.focus({preventScroll:true})
+        ;(picker || card).scrollIntoView({block:'start'})
+      }
       return
     }
-    const position = {to:link.href, time:Date.now(), y:scrollY}
-    try { sessionStorage.setItem(key, JSON.stringify(position)) } catch {}
+    const top = materials.getBoundingClientRect().top
+    const view = {
+      y:scrollY, offset:top <= document.querySelector('header').offsetHeight ? top : null,
+      expanded:details.map(el => el.open), pair:selects.map(el => el.value)
+    }
+    history.replaceState({...history.state, seriesView:view}, '')
+    try { sessionStorage.setItem(key, JSON.stringify({to:link.href, time:Date.now(), fromList, view})) } catch {}
   })
-  let position
+  let transition
   try {
-    position = JSON.parse(sessionStorage.getItem(key))
+    transition = JSON.parse(sessionStorage.getItem(key))
     sessionStorage.removeItem(key)
   } catch {}
-  if (position?.to === location.href && Date.now() - position.time < 30000 &&
-      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+  const incoming = !returning && transition?.to === entryURL && Date.now() - transition.time < 30000
+  const view = returning ? history.state?.seriesView : incoming && transition.view
+  if (view) {
+    details.forEach((el, i) => { el.open = view.expanded[i] })
+    selects.forEach((el, i) => { el.value = view.pair[i] })
+    if (selects.length) selects[0].dispatchEvent(new Event('change', {bubbles:true}))
     function restore() {
-      window.scrollTo({top:position.y, behavior:'instant'})
+      if (incoming && transition.fromList) {
+        (picker || card).scrollIntoView({block:'start', behavior:'instant'})
+        return
+      }
+      const top = view.offset === null ? view.y : scrollY + materials.getBoundingClientRect().top - view.offset
+      window.scrollTo({top, behavior:'instant'})
     }
     restore()
-    document.fonts.ready.then(restore)
+    addEventListener('pageshow', () => document.fonts.ready.then(restore), {once:true})
   }
 })()
