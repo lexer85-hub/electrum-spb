@@ -38,7 +38,7 @@ for (const place of destinations) {
     for (const item of destinations) item.setAttribute('aria-pressed', String(item === place))
     directionsMap.title = title
     lockMap()
-    mapImage.src = place.id === 'storage' ? new URL('map-storage-metro.svg', officeImage).href : officeImage
+    mapImage.src = place.id === 'storage' ? new URL('map-storage-metro.svg?v=2', officeImage).href : officeImage
     routeLink.href = 'https://yandex.ru/maps/?' + new URLSearchParams({rtext:'~'+point, rtt:'auto'})
     routeLink.setAttribute('aria-label', 'Построить маршрут — ' + title)
   })

@@ -4,7 +4,7 @@
  <text x="108.5" y="8">Девяткино</text>
  <circle r="20" fill="#d63241" stroke="white" stroke-width="4"/><text font-size="22" fill="white" y="8">М</text></g>
  <g transform="translate(731 407)">
- <rect x="-121" y="-50" width="98" height="42" rx="12" fill="white"/>
- <text x="-72" y="-21">Склад</text>
+ <rect x="-245" y="-50" width="222" height="42" rx="12" fill="white"/>
+ <text x="-134" y="-21">Производство</text>
  <path d="M0 0 C-4 -5 -23 -25 -23 -39 A23 23 0 1 1 23 -39 C23 -25 4 -5 0 0Z" fill="#00558a" stroke="white" stroke-width="4"/><circle cy="-39" r="8" fill="white"/>
  </g></g></svg>
