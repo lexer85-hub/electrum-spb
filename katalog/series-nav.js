@@ -5,7 +5,6 @@
   const picker = document.querySelector('.series-switcher')
   const tabs = [...document.querySelectorAll('.series-tabs a')]
   const active = tabs.find(a => a.hasAttribute('aria-current'))
-  const spec = document.getElementById('spec')
   const params = new URLSearchParams(location.search)
   const choices = [...card.querySelectorAll('input[type=radio]')]
   const price = card.querySelector('.model-price')
@@ -13,7 +12,6 @@
   const original = conditions.textContent
   const hint = card.querySelector('.hint')
   const flow = Number(params.get('flow'))
-  let dock, select
 
   // Map by meaning, not by position. The available superheat settings differ by model.
   function code(input) {
@@ -38,11 +36,10 @@
       const vat = price.dataset.vat.replace(/^База /, '').replace(/\.$/, '')
       conditions.textContent = (option?.dataset.extra ? 'Усиленное' : 'ПК-02') + ' · ' + vat
     }
-    for (const link of document.querySelectorAll('.series-switcher a, .series-dock a, .model-heading h2 a, .series-materials a[href]')) {
+    for (const link of document.querySelectorAll('.series-switcher a, .model-heading h2 a, .series-materials a[href]')) {
       if (link.closest('.series-materials') && !tabs.some(tab => tab.pathname === link.pathname)) continue
       link.href = modelURL(link.href).href
     }
-    if (dock) dock.querySelector('b').textContent = price.querySelector('strong').textContent
   }
   const requested = params.get('option')
   const match = requested && choices.find(input => code(input) === requested)
@@ -107,35 +104,6 @@
     }
     new ResizeObserver(center).observe(strip)
     center()
-    dock = document.createElement('div')
-    dock.hidden = true
-    dock.className = 'series-dock'
-    dock.innerHTML = '<div class="wrap"><select aria-label="Выбрать модель серии"></select><b></b><button type="button" class="btn">Запросить КП</button></div>'
-    select = dock.querySelector('select')
-    select.before(picker.firstElementChild.cloneNode(true))
-    select.after(picker.lastElementChild.cloneNode(true))
-    for (const tab of tabs) {
-      select.add(new Option(tab.getAttribute('aria-label'), tab.pathname, tab === active, tab === active))
-    }
-    select.onchange = () => {
-      const target = tabs[select.selectedIndex]
-      select.selectedIndex = tabs.indexOf(active)
-      target.click()
-    }
-    dock.querySelector('.btn').onclick = () => card.querySelector('.config .btn').click()
-    document.body.append(dock)
-    const end = document.querySelector('.series-materials, .page-ending')
-    function dockVisibility() {
-      const hidden = picker.getBoundingClientRect().bottom > 0 || end.getBoundingClientRect().top < 150
-      if (dock.hidden !== hidden) dock.hidden = hidden
-    }
-    addEventListener('scroll', dockVisibility, {passive:true})
-    addEventListener('resize', dockVisibility)
-    addEventListener('pageshow', () => {
-      select.selectedIndex = tabs.indexOf(active)
-      dockVisibility()
-    })
-    dockVisibility()
   }
   sync()
   addEventListener('pageshow', sync)
@@ -149,14 +117,13 @@
   // Keep the page URL shareable. Carry scroll only to the next click in this tab.
   const key = 'electrum-series-transition'
   document.addEventListener('click', event => {
-    const link = event.target.closest('.series-switcher a, .series-dock a')
+    const link = event.target.closest('.series-switcher a')
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (link.pathname === location.pathname) {
       event.preventDefault()
       return
     }
-    const offset = spec.getBoundingClientRect().top
-    const position = {to:link.href, time:Date.now(), y:scrollY, spec:offset <= 165 ? offset : null}
+    const position = {to:link.href, time:Date.now(), y:scrollY}
     try { sessionStorage.setItem(key, JSON.stringify(position)) } catch {}
   })
   let position
@@ -167,8 +134,7 @@
   if (position?.to === location.href && Date.now() - position.time < 30000 &&
       performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     function restore() {
-      const y = position.spec === null ? position.y : scrollY + spec.getBoundingClientRect().top - position.spec
-      window.scrollTo({top:y, behavior:'instant'})
+      window.scrollTo({top:position.y, behavior:'instant'})
     }
     restore()
     document.fonts.ready.then(restore)
