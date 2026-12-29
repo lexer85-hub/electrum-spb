@@ -1,0 +1,25 @@
+/* Выделенный блок не перекрывает меню, форму согласия и содержимое. */
+#termal-entry{background:#e8f6fc;color:#163d55;border-bottom:1px solid #bdddea;line-height:1.45;text-align:left;letter-spacing:normal}
+#termal-entry[hidden]{display:none}
+#termal-entry .entry-line{width:min(89%,1320px);margin:0 auto;min-height:54px;display:flex;align-items:center;gap:14px;padding-block:4px;box-sizing:border-box;font:15px/1.5 Arial,sans-serif}
+#termal-entry strong{font:700 15px/1.5 Arial,sans-serif;color:#083753}
+#termal-entry .entry-icon{flex:none;color:#006499}
+#termal-entry a{color:#005a86;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-block}
+#termal-entry a:hover{color:#023657}
+#termal-entry a:focus-visible,#termal-entry button:focus-visible{outline:2px solid #00547e;outline-offset:2px}
+#termal-entry button{display:grid;place-items:center;flex:0 0 42px;height:42px;border:0;border-radius:6px;cursor:pointer;background:transparent;color:#08466b;margin-left:auto}
+#termal-entry button:hover{background:#cceaf7}
+#news #termal-entry{border:1px solid #bdddea;border-radius:6px;margin:0 0 20px}
+#news #termal-entry .entry-line{width:auto;margin-inline:14px}
+#news:has(#termal-entry:not([hidden])){scroll-margin-top:0;padding-top:16px}
+#termal-entry.entry-archive{background:#083955;color:#f0f9ff;border:0}
+#termal-entry.entry-archive :is(strong,a,.entry-icon){color:white}
+@media(max-width:720px){
+ #termal-entry .entry-line{gap:6px;align-items:flex-start;font-size:14px;padding:11px 0}
+ #termal-entry .entry-icon{display:none}
+ #termal-entry strong{display:block;font-size:14px}
+ #termal-entry button{margin-top:-6px;margin-right:-10px}
+ #termal-entry.entry-archive a:first-of-type{margin-right:3px}
+ #news #termal-entry .entry-line{margin-inline:10px}
+ #news #termal-entry .entry-line>div{text-wrap:pretty}
+}
