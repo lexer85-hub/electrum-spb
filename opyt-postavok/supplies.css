@@ -52,3 +52,52 @@
 .updates-list a:hover span{color:#0073a8}
 @media(max-width:1100px){.jump{flex-shrink:1}.jump a{white-space:nowrap}}
 @media(max-width:760px){.updates-list a:not([hidden]){grid-template-columns:1fr;gap:5px}.jump{gap:14px}}
+
+/* География поставок и совместный поиск по архиву */
+.supply section.supply-geo{padding-bottom:0}
+.geo-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.geo-links a{border-top:2px solid var(--sky);padding-top:16px}
+.geo-links strong{display:flex;justify-content:space-between;align-items:center;gap:10px;font:650 clamp(20px,1.56vw,25px)/1.22 Exo,Arial,sans-serif}
+.geo-links strong:after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:5px}
+.geo-links span{display:block;color:var(--muted);font:400 16px/1.45 Arial,sans-serif;margin-top:8px}
+.geo-links a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.archive-controls:not([hidden]){display:flex;align-items:center;gap:12px;max-width:100%;flex-wrap:wrap}
+.archive-controls select{background:white;border:1px solid var(--line);border-radius:7px;padding:12px;max-width:100%}
+.archive-controls input{width:min(310px,100%);min-width:0}
+.archive-reset{color:var(--nav);font-weight:600;min-height:44px}
+.archive-reset:hover{text-decoration:underline}
+@media(max-width:1100px){
+  .geo-links{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+}
+@media(max-width:760px){
+  .archive-controls:not([hidden]){width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .archive-controls :is(select,input){width:100%;min-height:48px}
+  .archive-reset{justify-self:start}
+  .archive-head{gap:14px}
+}
+@media(max-width:550px){
+  .geo-links{grid-template-columns:1fr;gap:14px}
+  .geo-links a{padding-top:12px;border-top-width:1px}
+  .geo-links span{margin-top:4px}
+}
+
+/* Страницы направлений */
+.inside main .region-page .page-cover .label a{color:inherit}
+.region-page .page-cover .label a:hover{text-decoration:underline}
+.region-page .cover-note{justify-content:space-between}
+.region-cases section,.region-advice .wrap{display:grid;grid-template-columns:37% 1fr;gap:7%}
+.region-cases section{border-bottom:1px solid var(--line);padding-block:clamp(28px,3vw,48px)}
+.inside main .region-page h2{font-size:clamp(23px,2.1vw,32px);line-height:1.18}
+.inside main .region-page section p{max-width:70ch;text-wrap:pretty;margin-bottom:.75em}
+.region-place{font:650 16px/1.35 Exo,Arial,sans-serif;color:var(--nav);margin-bottom:10px}
+.region-references,.region-more{display:flex;flex-wrap:wrap;gap:10px 24px;font:650 17px/1.45 Exo,Arial,sans-serif}
+.region-references a,.region-more a{display:inline-block;padding-block:4px}
+.region-more{padding-block:26px;justify-content:space-between}
+.region-advice{background:var(--wash)}
+@media(max-width:850px){
+  .region-cases section,.region-advice .wrap{grid-template-columns:1fr;gap:12px}
+  .region-references{flex-direction:column;align-items:start;gap:6px}
+}
+@media(max-width:420px){
+  .region-page .cover-note a{width:100%}
+}

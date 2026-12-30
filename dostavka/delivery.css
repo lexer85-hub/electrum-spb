@@ -1,0 +1,56 @@
+.hero .delivery-link{width:fit-content;max-width:100%;min-height:32px}
+.delivery-link::after,.route-list strong::after{content:"";width:.48em;height:.48em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+.delivery-link:hover,.route-list a:hover strong{color:var(--nav);text-decoration:underline;text-underline-offset:4px}
+.inside .catalogIntro .delivery-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}
+.shipping-note{background:var(--wash);padding:clamp(24px,3vw,40px) 0}
+.shipping-note .w{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+.shipping-note p{max-width:76ch;color:var(--muted)}
+.inside main .shipping-note p{margin:12px 0 0}
+.shipping-note .btn{text-align:center}
+.shipping-note + #requisites{border:0}
+.delivery-page .page-cover img{object-position:right center}
+.inside main .delivery-page .page-cover h1{max-width:60%;text-wrap:balance}
+.delivery-page .cover-note{gap:4%;justify-content:space-between}
+.delivery-page .cover-note .btn{text-align:center}
+.delivery-page .cover-note p{max-width:66ch}
+.delivery-page section{padding-block:clamp(32px,4.2vw,64px)}
+.delivery-page .delivery-how{display:grid;grid-template-columns:1fr 1.15fr;gap:6%}
+.inside main .delivery-how p{color:var(--muted);max-width:54ch;margin:16px 0 0}
+.inside main .delivery-how .label{margin-bottom:15px}
+.delivery-how ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.delivery-how li{position:relative;padding-left:52px;counter-increment:step}
+.delivery-how li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;font:650 22px/1.3 Exo,Arial,sans-serif;color:var(--nav)}
+.delivery-how li+li{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.delivery-how li+li::before{top:20px}
+.inside main .delivery-how li h3{font-size:clamp(20px,1.65vw,24px)}
+.inside main .delivery-how li p{margin-top:6px}
+.inside main .delivery-how ol{margin-bottom:0}
+.delivery-routes{background:var(--wash)}
+.delivery-routes .heading{flex-wrap:wrap;gap:10px 24px;margin-bottom:24px}
+.route-list{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+.inside main .route-list a{display:flex;flex-direction:column;align-items:start;gap:5px;border-top:1px solid #b2d0e0;padding:22px 0;text-decoration:none}
+.route-list strong{display:inline-flex;align-items:center;gap:14px;font:650 clamp(20px,2vw,26px)/1.25 Exo,Arial,sans-serif}
+.route-list strong::after{width:.36em;height:.36em}
+.route-list span{font-weight:400;color:var(--muted);line-height:1.55}
+.ship-office{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.inside main .ship-office p{margin:12px 0 0;color:var(--muted)}
+.ship-office .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+@media(max-width:900px){
+ .shipping-note .w{grid-template-columns:1fr;justify-items:start;gap:16px}
+ .delivery-page .delivery-how{grid-template-columns:1fr;gap:26px}
+ .inside main .delivery-how p{max-width:72ch}
+}
+@media(max-width:760px){
+ .inside main .delivery-page .page-cover h1{max-width:100%}
+ .inside main .delivery-page .page-cover>img{object-position:90% center}
+ .delivery-page .cover-note{gap:18px}
+ .route-list,.ship-office{grid-template-columns:1fr}
+ .ship-office{gap:26px}
+ .inside main .route-list a{padding:16px 0}
+ .delivery-how li{padding-left:42px}
+ .hero .delivery-link{font-size:clamp(10px,2.85vw,13px);letter-spacing:.075em;gap:10px}
+ .hero .delivery-link::before{width:22px}
+}
+@media(max-width:480px){
+ .delivery-page .cover-note .btn,.shipping-note .btn{width:100%;padding-inline:10px}
+}

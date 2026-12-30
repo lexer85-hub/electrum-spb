@@ -91,3 +91,6 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
 .write-mail[data-mode="write"] :is(a[href^="tel:"],.copy-tools){display:none}
 
 .write-mail #quote-warning{margin:0 0 14px;padding:10px 12px;border-left:3px solid #bb670d;background:#fff5e6;color:#633500;font:16px/1.4 Arial,sans-serif}
+.write-mail .quote-city{display:block;margin:0 0 14px;font:600 16px/1.35 Exo,Arial,sans-serif}
+.write-mail .quote-city input{display:block;width:100%;margin-top:7px;min-height:44px;padding:9px 12px;border:1px solid #97b6c8;border-radius:6px;color:var(--ink);font:16px/1.4 Arial,sans-serif}
+.write-mail .quote-city input:focus{outline:2px solid var(--nav);outline-offset:1px}

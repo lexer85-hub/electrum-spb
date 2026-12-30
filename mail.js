@@ -9,6 +9,10 @@
     <h2 id="write-title" tabindex="-1" autofocus>Связаться с инженером</h2>
     <button type="button" aria-label="Закрыть" class="dismiss"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
     <p id="quote-warning" hidden></p>
+    <label class="quote-city" hidden>
+      Город для расчёта доставки
+      <input type="text" maxlength="100" placeholder="Например, Казань" autocomplete="off">
+    </label>
     <a class="by-email" href="mailto:${recipient}">
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
       <span>Электронная почта<strong>${recipient}</strong></span>
@@ -27,7 +31,10 @@
   function track(action, event) {
     if (event?.isTrusted) window.dispatchEvent(new CustomEvent('electrum:contact', {detail:action}))
   }
-  const quote = document.querySelector('.model .config a.btn[href^="mailto:"]')
+  const quote = document.querySelector('.model .config a.btn[href^="mailto:"], main a.btn[data-delivery-quote]')
+  const cityField = box.querySelector('.quote-city')
+  const city = cityField.querySelector('input')
+  const destination = /Город доставки(?::| —) ___/
   {
     const header = document.querySelector('header .contact')
     const call = header.querySelector('a[href^="tel:"]')
@@ -110,11 +117,20 @@
     if (warning.hidden) box.removeAttribute('aria-describedby')
     else box.setAttribute('aria-describedby', warning.id)
     box.querySelector('#write-title').textContent = {call:'Позвонить', write:'Написать', quote:'Запросить КП', all:'Связаться с инженером'}[mode]
-    notice.textContent = ''
-    fallback.hidden = true
     copyLetter.hidden = !body
-    draft = body
-    email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '')
+    cityField.hidden = mode !== 'quote' || !destination.test(body)
+    // Keep the destination local to the dialog. Rebuild both actions from the
+    // current model's original request, including after a change of options.
+    function updateDraft() {
+      notice.textContent = ''
+      fallback.hidden = true
+      const place = cityField.hidden ? '' : city.value.trim()
+      draft = place ? body.replace(destination, () =>
+        'Город доставки: ' + place + '\r\nПрошу отдельно рассчитать стоимость доставки.') : body
+      email.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + (draft ? '&body=' + encodeURIComponent(draft) : '')
+    }
+    city.oninput = updateDraft
+    updateDraft()
     box.showModal()
     box.scrollTop = 0
   }
