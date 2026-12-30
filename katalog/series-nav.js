@@ -9,6 +9,7 @@
   const sectionTabs = materials.querySelector('.tabs')
   const about = document.querySelector('.series-summary a')
   const entryURL = location.href
+  let pendingPanel = ''
   const modelPaths = new Set([new URL(card.dataset.page, entryURL).pathname, ...tabs.map(tab => tab.pathname)])
   const modelSelector = '.series-switcher a, .model-heading h2 a, .flow-notice a, .series-materials a[href]:not([href^="#"])'
   const params = new URLSearchParams(location.search)
@@ -39,7 +40,7 @@
   // Only an explicitly opened section belongs in model URLs. The default card
   // should still open at the top. Nested table anchors stay on their own page.
   function sectionHash() {
-    const target = document.getElementById(location.hash.slice(1))
+    const target = document.getElementById((location.hash || pendingPanel).slice(1))
     return materials.contains(target) ? sectionTabs.querySelector('[aria-current]').hash : ''
   }
   function isModel(link) {
@@ -198,6 +199,15 @@
   const key = 'electrum-series-transition'
   const details = [...materials.querySelectorAll('details')]
   const selects = [...materials.querySelectorAll('.compare select')]
+  function saveView() {
+    const top = materials.getBoundingClientRect().top
+    const view = {
+      y:scrollY, offset:top <= document.querySelector('header').offsetHeight ? top : null,
+      expanded:details.map(el => el.open), pair:selects.map(el => el.value)
+    }
+    history.replaceState({...history.state, seriesView:view}, '')
+    return view
+  }
   document.addEventListener('click', event => {
     const link = event.target.closest(modelSelector)
     if (!link || !isModel(link) || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -211,12 +221,7 @@
       }
       return
     }
-    const top = materials.getBoundingClientRect().top
-    const view = {
-      y:scrollY, offset:top <= document.querySelector('header').offsetHeight ? top : null,
-      expanded:details.map(el => el.open), pair:selects.map(el => el.value)
-    }
-    history.replaceState({...history.state, seriesView:view}, '')
+    const view = saveView()
     try { sessionStorage.setItem(key, JSON.stringify({to:link.href, time:Date.now(), fromList, view})) } catch {}
   })
   let transition
@@ -228,6 +233,26 @@
   const incoming = !returning && transition?.to === entryURL && Date.now() - transition.time < 30000
   const view = returning ? history.state?.seriesView : incoming && transition.view
   if (view) {
+    // WebKit can anchor to the header while its logo is resizing. Keep the
+    // initial layout stable without disabling the compact header on scroll.
+    const logo = document.querySelector('header .logo')
+    logo.style.transition = 'none'
+    document.documentElement.style.overflowAnchor = 'none'
+
+    // inside.js has already selected the panel. Keep its fragment out of the
+    // URL until native anchor scrolling is over. Direct visits are unaffected.
+    pendingPanel = sectionHash()
+    if (pendingPanel) history.replaceState(history.state, '', location.pathname + location.search)
+    // WebKit can still process the fragment on the first frame after pageshow.
+    addEventListener('pageshow', () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (pendingPanel && !location.hash) history.replaceState(history.state, '', pendingPanel)
+        pendingPanel = ''
+        logo.style.transition = ''
+        document.documentElement.style.overflowAnchor = ''
+      }))
+    }, {once:true})
+
     details.forEach((el, i) => { el.open = view.expanded[i] })
     selects.forEach((el, i) => { el.value = view.pair[i] })
     if (selects.length) selects[0].dispatchEvent(new Event('change', {bubbles:true}))
@@ -240,6 +265,11 @@
       window.scrollTo({top, behavior:'instant'})
     }
     restore()
-    addEventListener('pageshow', () => document.fonts.ready.then(restore), {once:true})
+    // Forward can reload this document without a matching click on the previous page.
+    if (incoming) saveView()
+    // A slow image must not pull the reader back after a tab switch.
+    if (returning || transition.fromList) {
+      addEventListener('pageshow', () => document.fonts.ready.then(restore), {once:true})
+    }
   }
 })()
