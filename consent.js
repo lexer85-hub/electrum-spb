@@ -10,6 +10,22 @@
   let active = false
   const pendingGoals = []
 
+  // Only consented, user-initiated actions, with no email text or contact data.
+  function reach(goal) {
+    if (!permitted) return
+    if (active) window.ym(counterId, 'reachGoal', goal)
+    else if (loading) pendingGoals.push(goal)
+  }
+  const actions = new Set(['quote_open', 'copy_letter', 'copy_address'])
+  window.addEventListener('electrum:contact', event => {
+    if (actions.has(event.detail)) reach(event.detail)
+  })
+  window.addEventListener('submit', event => {
+    if (event.isTrusted && event.target.id === 'pick' && document.querySelector('#body .compare')) {
+      reach('selection_complete')
+    }
+  })
+
   // mail.js cancels some mailto links to show the contact chooser first.
   // Listen after its document handler and send only fixed event names.
   window.addEventListener('click', event => {
@@ -21,9 +37,11 @@
     else if (link.protocol === 'mailto:') goal = 'contact_email'
     else if (link.matches('.max-contact') && link.protocol === 'https:' &&
              /(^|\.)max\.ru$/i.test(link.hostname)) goal = 'contact_max'
-    if (!goal) return
-    if (active) window.ym(counterId, 'reachGoal', goal)
-    else if (loading) pendingGoals.push(goal)
+    else if (link.origin === location.origin && link.pathname.startsWith('/katalog/')) {
+      if (/\.pdf$/i.test(link.pathname)) goal = 'product_pdf'
+      else if (link.closest('#body') && new URL(link.href).searchParams.has('flow')) goal = 'selection_model'
+    }
+    if (goal) reach(goal)
   })
 
   function updateCounter(allowed) {
@@ -95,14 +113,16 @@
   banner.setAttribute('aria-describedby', 'cookie-copy')
   banner.innerHTML = `
     <div><strong id="cookie-title">Аналитика сайта</strong>
-    <p id="cookie-copy">Разрешить Яндекс Метрике использовать cookies, чтобы мы могли улучшать сайт?
+    <p id="cookie-copy">Разрешить cookies Яндекс Метрики для анализа посещений?
     <a target="_blank" rel="noopener">Политика обработки данных</a></p></div>
     <div class="cookie-actions">
       <button type="button" id="cookie-reject">Без аналитики</button>
       <button type="button" id="cookie-accept">Разрешить</button>
     </div>`
   banner.querySelector('a').href = policy.href
-  document.body.append(banner)
+  const header = document.querySelector('header')
+  if (header) header.after(banner)
+  else document.body.prepend(banner)
   const reject = banner.querySelector('#cookie-reject')
   const accept = banner.querySelector('#cookie-accept')
   let editing = false
@@ -116,6 +136,7 @@
   }
 
   function apply(allowed) {
+    banner.classList.remove('editing')
     banner.hidden = allowed !== null
     settings?.setAttribute('aria-expanded', String(!banner.hidden))
     updateCounter(allowed === true)
@@ -134,6 +155,7 @@
   if (settings) settings.hidden = false
   settings?.addEventListener('click', () => {
     editing = true
+    banner.classList.add('editing')
     banner.hidden = false
     settings?.setAttribute('aria-expanded', 'true')
     reject.focus({preventScroll:true})

@@ -8,6 +8,7 @@
   box.innerHTML = `
     <h2 id="write-title" tabindex="-1" autofocus>Связаться с инженером</h2>
     <button type="button" aria-label="Закрыть" class="dismiss"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+    <p id="quote-warning" hidden></p>
     <a class="by-email" href="mailto:${recipient}">
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
       <span>Электронная почта<strong>${recipient}</strong></span>
@@ -22,6 +23,10 @@
     <a href="tel:+74951081168">${phone}<span>Москва<strong>+7 495 108-11-68</strong></span></a>`
   document.body.append(box)
   const email = box.querySelector('.by-email')
+  const articleMail = document.querySelector('main a[data-article-contact]')
+  function track(action, event) {
+    if (event?.isTrusted) window.dispatchEvent(new CustomEvent('electrum:contact', {detail:action}))
+  }
   const quote = document.querySelector('.model .config a.btn[href^="mailto:"]')
   {
     const header = document.querySelector('header .contact')
@@ -65,8 +70,8 @@
     dial.onclick = () => openLetter(undefined, '', 'call')
     write.className = 'btn'
     write.append(email.querySelector('svg').cloneNode(true), quote ? 'Запросить КП' : 'Написать')
-    write.onclick = () => {
-      if (quote) return openRequest(quote)
+    write.onclick = event => {
+      if (quote || articleMail) return openRequest(quote || articleMail, event)
       const title = document.querySelector('main h1')?.textContent.trim()
       openLetter(title ? 'Вопрос по теме «'+title+'»' : undefined, '', 'write')
     }
@@ -80,12 +85,13 @@
   const copyLetter = box.querySelector('[data-copy=letter]')
   let draft = ''
   box.querySelectorAll('[data-copy]').forEach(button => {
-    button.onclick = async () => {
+    button.onclick = async event => {
       const address = button.dataset.copy === 'address'
       const text = address ? recipient : draft
       fallback.hidden = true
       try {
         await navigator.clipboard.writeText(text)
+        track(address ? 'copy_address' : 'copy_letter', event)
         notice.textContent = address ? 'Адрес скопирован' : 'Письмо скопировано'
       } catch {
         notice.textContent = 'Скопируйте выделенный текст'
@@ -98,6 +104,11 @@
   })
   window.openLetter = (subject = 'Запрос на подбор оборудования', body = '', mode = 'all') => {
     box.dataset.mode = mode
+    const warning = box.querySelector('#quote-warning')
+    warning.textContent = mode === 'quote' ? document.querySelector('.flow-notice')?.firstChild?.textContent || '' : ''
+    warning.hidden = !warning.textContent
+    if (warning.hidden) box.removeAttribute('aria-describedby')
+    else box.setAttribute('aria-describedby', warning.id)
     box.querySelector('#write-title').textContent = {call:'Позвонить', write:'Написать', quote:'Запросить КП', all:'Связаться с инженером'}[mode]
     notice.textContent = ''
     fallback.hidden = true
@@ -107,16 +118,17 @@
     box.showModal()
     box.scrollTop = 0
   }
-  function openRequest(link) {
+  function openRequest(link, event) {
     const title = document.querySelector('main h1')?.textContent.trim()
     const params = new URL(link.href).searchParams
     openLetter(params.get('subject') || (title ? 'Вопрос по теме «'+title+'»' : undefined),
       params.get('body') || '', link === quote ? 'quote' : 'all')
+    if (link === quote) track('quote_open', event)
   }
   document.addEventListener('click', e => {
     const link = e.target.closest('a.btn[href^="mailto:baltic@termal.ru"]')
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    openRequest(quote && link.closest('.page-ending') ? quote : link)
+    openRequest(quote && link.closest('.page-ending') ? quote : link, e)
   })
 })()

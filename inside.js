@@ -1,9 +1,3 @@
-const menu = document.getElementById('menu')
-const nav = document.getElementById('nav')
-function closeMenu(){nav.classList.remove('open'); menu.setAttribute('aria-expanded','false')}
-menu.onclick = () => menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
-nav.onclick = closeMenu
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
 const tabs = document.querySelectorAll('.tabs a')
 function selectTab(event) {
   const target = document.getElementById(location.hash.slice(1))
@@ -48,19 +42,23 @@ const photos = [...document.querySelectorAll('main .article a:has(img),main .art
 if(photos.length){
  const view=document.createElement('dialog')
  view.className='viewer'
+ view.setAttribute('aria-label','Просмотр фотографий')
  view.innerHTML='<button class="close" aria-label="Закрыть">×</button><img alt=""><div class="row"><button aria-label="Предыдущее фото">Назад</button><span></span><button aria-label="Следующее фото">Далее</button></div>'
  document.body.append(view)
  let current=0
  function displayPhoto(index){
    current=(index+photos.length)%photos.length
    const item=photos[current]
-   view.querySelector('img').src=item.href||item.src
+   const source=item.querySelector('img')||item
+   const image=view.querySelector('img')
+   image.alt=source.alt||document.querySelector('main h1')?.textContent.trim()||'Фотография'
+   image.src=item.href||source.src
    view.querySelector('span').textContent=(current+1)+' / '+photos.length
    if(!view.open)view.showModal()
  }
  photos.forEach((item,index)=>{
    if(!item.href){
-     item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','Увеличить фотографию')
+     item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',item.alt?'Увеличить — '+item.alt:'Увеличить фотографию')
      item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();displayPhoto(index)}}
    }
    item.onclick=e=>{e.preventDefault();displayPhoto(index)}

@@ -193,6 +193,11 @@ dialog.viewer{width:min(96%,1150px);max-height:96dvh;background:#072339;color:wh
 .destinations [aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:white}
 .destinations [aria-pressed=true] small{color:#d5efff}
 .warehouse .actions{margin-top:24px;gap:14px 22px}
+.share-location{display:block;color:var(--nav);font:650 16px/1.4 Exo,Arial,sans-serif;padding:12px 0}
+.share-location:hover{text-decoration:underline}
+.share-location+[role=status]{display:block;color:var(--muted);font-size:14px}
+.share-location+[role=status] input{display:block;width:100%;margin-top:6px}
+@media(max-width:560px){.share-location{margin-inline:auto}}
 .warehouse a[href^="tel"]{font:650 18px Exo,Arial;color:var(--nav);white-space:nowrap}
 .warehouse .map-preview{display:block;width:100%;height:420px;border:none;border-radius:8px;background:#d9e8ef}
 @media(max-width:970px){.warehouse .w{grid-template-columns:1fr;gap:28px}.warehouse .map-preview{height:330px}}

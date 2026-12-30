@@ -7,3 +7,5 @@
 @media(max-width:970px){
  #nav a[aria-current]{text-underline-offset:4px}
 }
+
+header img.logo,.print-contact img[src$="/logo-svg.svg"]{height:auto}

@@ -10,7 +10,7 @@
   const about = document.querySelector('.series-summary a')
   const entryURL = location.href
   const modelPaths = new Set([new URL(card.dataset.page, entryURL).pathname, ...tabs.map(tab => tab.pathname)])
-  const modelSelector = '.series-switcher a, .model-heading h2 a, .series-materials a[href]:not([href^="#"])'
+  const modelSelector = '.series-switcher a, .model-heading h2 a, .flow-notice a, .series-materials a[href]:not([href^="#"])'
   const params = new URLSearchParams(location.search)
   const choices = [...card.querySelectorAll('input[type=radio]')]
   const price = card.querySelector('.model-price')

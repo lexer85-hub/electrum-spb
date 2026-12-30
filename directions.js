@@ -31,24 +31,55 @@ document.addEventListener('pointerdown', event => {
   if (!preview.contains(event.target) && activate.hidden) lockMap()
 })
 
+const share = document.createElement('button')
+share.type = 'button'
+share.className = 'share-location'
+share.textContent = 'Скопировать ссылку на адрес'
+const statusMessage = document.createElement('span')
+statusMessage.setAttribute('role','status')
+routeLink.parentElement.after(share,statusMessage)
+share.addEventListener('click', async () => {
+  const place = document.querySelector('.destinations [aria-pressed="true"]')
+  const url = new URL('/contacts/#'+place.id,location.origin)
+  try {
+    await navigator.clipboard.writeText(url.href)
+    statusMessage.textContent = 'Ссылка скопирована'
+  } catch {
+    const field = document.createElement('input')
+    field.readOnly = true
+    field.value = url.href
+    field.setAttribute('aria-label','Ссылка на адрес')
+    statusMessage.replaceChildren('Скопируйте ссылку',field)
+    field.focus()
+    field.select()
+  }
+})
+
+function showDestination(place) {
+  if (place.getAttribute('aria-pressed') === 'true') return
+  const {point, title} = place.dataset
+  for (const item of destinations) item.setAttribute('aria-pressed', String(item === place))
+  statusMessage.textContent = ''
+  directionsMap.title = title
+  lockMap()
+  mapImage.src = place.id === 'storage' ? new URL('map-storage-metro.svg?v=2', officeImage).href : officeImage
+  routeLink.href = 'https://yandex.ru/maps/?' + new URLSearchParams({rtext:'~'+point, rtt:'auto'})
+  routeLink.setAttribute('aria-label', 'Построить маршрут — ' + title)
+}
 for (const place of destinations) {
   place.addEventListener('click', () => {
-    if (place.getAttribute('aria-pressed') === 'true') return
-    const {point, title} = place.dataset
-    for (const item of destinations) item.setAttribute('aria-pressed', String(item === place))
-    directionsMap.title = title
-    lockMap()
-    mapImage.src = place.id === 'storage' ? new URL('map-storage-metro.svg?v=2', officeImage).href : officeImage
-    routeLink.href = 'https://yandex.ru/maps/?' + new URLSearchParams({rtext:'~'+point, rtt:'auto'})
-    routeLink.setAttribute('aria-label', 'Построить маршрут — ' + title)
+    if (location.hash !== '#'+place.id) history.pushState(history.state,'','#'+place.id)
+    showDestination(place)
   })
 }
 
 function selectDestination() {
-  const button = document.getElementById(location.hash.slice(1))
-  if (button && button.matches('.destinations button')) button.click()
+  const button = [...destinations].find(place => '#'+place.id === location.hash)
+  showDestination(button || destinations[0])
 }
+selectDestination()
 window.addEventListener('hashchange', selectDestination)
+window.addEventListener('popstate', selectDestination)
 window.addEventListener('pageshow', selectDestination)
 document.querySelectorAll('.locations a').forEach(link => {
   link.addEventListener('click', () => {

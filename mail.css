@@ -89,3 +89,5 @@ header .quick-contact{flex-direction:row;align-items:center;gap:18px}
 
 .write-mail[data-mode="call"] :is(.by-email,.copy-tools,.max-contact),
 .write-mail[data-mode="write"] :is(a[href^="tel:"],.copy-tools){display:none}
+
+.write-mail #quote-warning{margin:0 0 14px;padding:10px 12px;border-left:3px solid #bb670d;background:#fff5e6;color:#633500;font:16px/1.4 Arial,sans-serif}

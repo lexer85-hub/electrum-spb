@@ -37,6 +37,35 @@
 ;(() => {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
  const header = document.querySelector('header')
+ const menu = header.querySelector('#menu')
+ const nav = header.querySelector('#nav')
+ const mobile = matchMedia('(max-width:970px)')
+ // On narrow screens the menu is displayed after its button. Match the tab order.
+ const originalNext = nav.nextElementSibling
+ function arrangeMenu(){
+   if(mobile.matches) menu.after(nav)
+   else originalNext.before(nav)
+   closeMenu()
+ }
+ function closeMenu(){
+   nav.classList.remove('open')
+   menu.setAttribute('aria-expanded','false')
+ }
+ arrangeMenu()
+ mobile.addEventListener('change',arrangeMenu)
+ menu.onclick = () => menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+ nav.addEventListener('click',closeMenu)
+ document.addEventListener('keydown',event=>{
+   if(event.key!=='Escape' || !nav.classList.contains('open'))return
+   closeMenu()
+   menu.focus({preventScroll:true})
+ })
+ function closeOutside(event){
+   if(nav.classList.contains('open') && !nav.contains(event.target) && !menu.contains(event.target))closeMenu()
+ }
+ document.addEventListener('focusin',closeOutside)
+ document.addEventListener('click',closeOutside)
+ window.addEventListener('pageshow',closeMenu)
  const progress = document.createElement('span')
  progress.className = 'reading'
  progress.setAttribute('aria-hidden','true')

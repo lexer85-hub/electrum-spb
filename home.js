@@ -38,13 +38,25 @@ function setupPanel(root,names,icons,render){
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
    render(i)
  }
+ // Keep both controls and the preview on the same item, even after a full Back reload.
+ function remember(i){
+   history.replaceState({...history.state,[root.id]:i},'')
+   choose(i)
+ }
+ function restore(){
+   const i=history.state?.[root.id]
+   choose(Number.isInteger(i)&&buttons[i]?i:0)
+ }
+ select.autocomplete='off'
  buttons.forEach((button,i)=>{
    select.add(new Option(names[i],i))
-   button.onclick=()=>choose(i)
+   button.onclick=()=>remember(i)
  })
- select.onchange=()=>choose(select.selectedIndex)
+ select.onchange=()=>remember(select.selectedIndex)
  select.parentElement.hidden=false
- choose(0)
+ restore()
+ window.addEventListener('pageshow',restore)
+ window.addEventListener('popstate',restore)
 }
 const equipment=all('#catalog article')
 setupPanel($('#catalog'),equipment.map(el=>el.dataset.name),equipmentIcons,i=>{
@@ -71,8 +83,7 @@ function sector(i){
  }
 }
 setupPanel($('#projects'),data.map(d=>d[0]),sectorIcons,sector)
-$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
-$('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
+dlg.setAttribute('aria-labelledby','matches-title')
 function popup(s){$('#body').innerHTML=s;if(!dlg.open)dlg.showModal();syncPlayback();dlg.scrollTop=0}
 function ask(subject,body){
  if(dlg.open)dlg.close()
@@ -97,7 +108,7 @@ function showMatches(n, kind, saved) {
       heat:t === 1 ? 'Электродный' : 'ТЭНовый', output:'до ' + v + ' кг/ч', power:'до ' + k + ' кВт',
       price:'от ' + price.toLocaleString('ru-RU') + ' ₽'
     }))
-  let s = '<h2>От ' + n + ' кг/ч пара</h2><p>' + (list.length
+  let s = '<h2 id="matches-title">От ' + n + ' кг/ч пара</h2><p>' + (list.length
     ? 'Предварительный подбор по максимальной подаче пара. Цены указаны для стандартного исполнения.'
     : 'В подборщике нет совпадений. Запросите индивидуальный подбор.') + '</p><div class="compare"></div>'
   for (const item of list) {
