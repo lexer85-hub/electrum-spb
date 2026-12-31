@@ -1,0 +1,304 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<yml_catalog date="2026-12-31 08:40">
+  <shop>
+    <name>Электрум</name>
+    <company>ООО «Электрум»</company>
+    <url>https://electrum-spb.ru/</url>
+    <currencies>
+      <currency id="RUB" rate="1" />
+    </currencies>
+    <categories>
+      <category id="1">Электродные парогенераторы</category>
+      <category id="2">ТЭНовые парогенераторы</category>
+      <category id="3">Промышленные электрические водогрейные котлы</category>
+      <category id="4">Электрические пароперегреватели</category>
+    </categories>
+    <offers>
+      <offer id="gejzer-100">
+        <url>https://electrum-spb.ru/katalog/parogenerator-ehlektrodnyj/gejzer-100/</url>
+        <price from="true">300000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektrodnye-parogeneratory.webp</picture>
+        <name>Электродный парогенератор «Гейзер-100», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 150 кг/ч, мощность до 100 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 100 кВт</param>
+        <param name="Паропроизводительность">до 150 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-160">
+        <url>https://electrum-spb.ru/katalog/parogenerator-ehlektrodnyj/gejzer-160/</url>
+        <price from="true">350000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektrodnye-parogeneratory.webp</picture>
+        <name>Электродный парогенератор «Гейзер-160», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 240 кг/ч, мощность до 160 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 160 кВт</param>
+        <param name="Паропроизводительность">до 240 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-200">
+        <url>https://electrum-spb.ru/katalog/parogenerator-ehlektrodnyj/gejzer-200/</url>
+        <price from="true">400000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektrodnye-parogeneratory.webp</picture>
+        <name>Электродный парогенератор «Гейзер-200», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 300 кг/ч, мощность до 200 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 200 кВт</param>
+        <param name="Паропроизводительность">до 300 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-90t">
+        <url>https://electrum-spb.ru/katalog/tjenovye-parogeneratory/gejzer-90t/</url>
+        <price from="true">600000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-90t.webp</picture>
+        <name>ТЭНовый парогенератор «Гейзер-90Т», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 135 кг/ч, мощность до 90 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 90 кВт</param>
+        <param name="Паропроизводительность">до 135 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-120t">
+        <url>https://electrum-spb.ru/katalog/tjenovye-parogeneratory/gejzer-120t/</url>
+        <price from="true">700000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-90t.webp</picture>
+        <name>ТЭНовый парогенератор «Гейзер-120Т», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 180 кг/ч, мощность до 120 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 120 кВт</param>
+        <param name="Паропроизводительность">до 180 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-180t">
+        <url>https://electrum-spb.ru/katalog/tjenovye-parogeneratory/gejzer-180t/</url>
+        <price from="true">900000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-180t.webp</picture>
+        <name>ТЭНовый парогенератор «Гейзер-180Т», ПК-02, стандартное исполнение</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение ПК-02. Паропроизводительность до 270 кг/ч, мощность до 180 кВт. Давление пара до 0,6 МПа, температура на выходе до 160 °C.</description>
+        <sales_notes>Начальная цена за стандартное исполнение ПК-02 без дополнительных опций.</sales_notes>
+        <param name="Исполнение">ПК-02, стандартное исполнение</param>
+        <param name="Мощность">до 180 кВт</param>
+        <param name="Паропроизводительность">до 270 кг/ч</param>
+        <param name="Максимальное рабочее давление">0,6 МПа</param>
+        <param name="Максимальная температура пара">160 °C</param>
+      </offer>
+      <offer id="gejzer-200-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-200-tvk/</url>
+        <price from="true">700000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-200 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 200 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">200 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-400-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-400-tvk/</url>
+        <price from="true">1300000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-400 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 400 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">400 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-600-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-600-tvk/</url>
+        <price from="true">2700000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-600 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 600 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">600 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-800-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-800-tvk/</url>
+        <price from="true">2990000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-800 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 800 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">800 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-1000-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-1000-tvk/</url>
+        <price from="true">3200000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-1000 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 1 000 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">1 000 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-2000-tvk">
+        <url>https://electrum-spb.ru/katalog/jelektricheskie-vodogrejnye-ustanovki/gejzer-2000-tvk/</url>
+        <price from="true">6400000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://electrum-spb.ru/assets/geizer-tvk.webp?v=2</picture>
+        <name>Электрический водогрейный котёл «Гейзер-2000 ТВК», ступенчатое регулирование</name>
+        <vendor>Электрум</vendor>
+        <description>Стандартное исполнение со ступенчатым регулированием мощности. Мощность котла 2 000 кВт, напряжение 400 В. Температура воды на выходе до 90 °C, рабочее давление до 6 бар.</description>
+        <sales_notes>Ориентировочная цена за стандартное исполнение. Итоговая стоимость зависит от комплектации.</sales_notes>
+        <param name="Мощность котла">2 000 кВт</param>
+        <param name="Номинальное напряжение">400 В</param>
+        <param name="Регулирование мощности">Ступенчатое</param>
+        <param name="Рабочее давление">до 6 бар</param>
+        <param name="Температура воды на выходе">до 90 °C</param>
+      </offer>
+      <offer id="gejzer-pp-21">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-21/</url>
+        <price>512400</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-21», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 21 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 1400 кг/ч, при перегреве на 20 °C — 700 кг/ч, при перегреве на 45 °C — до 400 кг/ч.</description>
+        <param name="Мощность">21 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">1400 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">700 кг/ч</param>
+        <param name="Расход пара при перегреве на 45 °C">до 400 кг/ч</param>
+      </offer>
+      <offer id="gejzer-pp-24">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-24/</url>
+        <price>512400</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-24», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 24 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 1600 кг/ч, при перегреве на 20 °C — 800 кг/ч.</description>
+        <param name="Мощность">24 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">1600 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">800 кг/ч</param>
+      </offer>
+      <offer id="gejzer-pp-42">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-42/</url>
+        <price>812642</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-42», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 42 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 2800 кг/ч, при перегреве на 20 °C — 1400 кг/ч, при перегреве на 45 °C — до 800 кг/ч.</description>
+        <param name="Мощность">42 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">2800 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">1400 кг/ч</param>
+        <param name="Расход пара при перегреве на 45 °C">до 800 кг/ч</param>
+      </offer>
+      <offer id="gejzer-pp-48">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-48/</url>
+        <price>812642</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-48», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 48 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 3200 кг/ч, при перегреве на 20 °C — 1600 кг/ч.</description>
+        <param name="Мощность">48 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">3200 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">1600 кг/ч</param>
+      </offer>
+      <offer id="gejzer-pp-63">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-63/</url>
+        <price>988200</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-63», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 63 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 4200 кг/ч, при перегреве на 20 °C — 2100 кг/ч, при перегреве на 45 °C — до 1200 кг/ч.</description>
+        <param name="Мощность">63 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">4200 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">2100 кг/ч</param>
+        <param name="Расход пара при перегреве на 45 °C">до 1200 кг/ч</param>
+      </offer>
+      <offer id="gejzer-pp-72">
+        <url>https://electrum-spb.ru/katalog/elektricheskie-paroperegrevateli-2/gejzer-pp-72/</url>
+        <price>988200</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://electrum-spb.ru/assets/elektricheskie-paroperegrevateli.webp</picture>
+        <name>Электрический пароперегреватель «Гейзер-ПП-72», нержавеющие ТЭНы</name>
+        <vendor>Электрум</vendor>
+        <description>Комплектация с ТЭНами из нержавеющей стали. Мощность 72 кВт. Максимальное рабочее давление 1,0 МПа. Расход пара при перегреве на 10 °C — 4800 кг/ч, при перегреве на 20 °C — 2400 кг/ч.</description>
+        <param name="Мощность">72 кВт</param>
+        <param name="Материал ТЭНов">Нержавеющая сталь</param>
+        <param name="Максимальное рабочее давление">1,0 МПа</param>
+        <param name="Расход пара при перегреве на 10 °C">4800 кг/ч</param>
+        <param name="Расход пара при перегреве на 20 °C">2400 кг/ч</param>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>
